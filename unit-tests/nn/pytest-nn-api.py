@@ -27,3 +27,7 @@ def test_custom_nn_api_is_exposed():
     for name in ( 'is_custom_nn_frame', 'as_custom_nn_frame' ):
         assert hasattr( rs.frame, name )
     assert hasattr( rs.composite_frame, 'get_custom_nn_frame' )
+
+
+def test_nn_upload_documents_slot_2():
+    assert 'slot=2' in rs.nn_loader.nn_upload.__doc__
