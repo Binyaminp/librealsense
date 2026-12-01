@@ -20,10 +20,6 @@ enum class object_type
 
 std::string object_type_to_string( object_type type );
 
-// The label for a detection's class id: the id-th of the comma-separated `class_names` when it has one, else the
-// built-in name. Lets the overlay name the classes of a model uploaded to the camera (e.g. "Box").
-std::string object_class_label( std::string const & class_names, int class_id );
-
 struct object_in_frame
 {
     rs2::rect normalized_color_bbox;
@@ -60,9 +56,4 @@ struct atomic_objects_in_frame : public objects_in_frame
     // Chosen with the OD sensor's Detection Distance combo and kept in step with the camera's control; read and written
     // on the UI thread only. A camera without the control keeps the default and shows the camera's distance.
     rs2::detection_distance_source distance_source = rs2::detection_distance_source::camera;
-    // Labels for the class ids, comma-separated, from the Perception sensor's Labels field; empty uses the built-in
-    // names. Written on the UI thread and read by the frame processing thread, both under `mutex`.
-    std::string class_names;
-    // The Labels field's edit buffer; UI thread only
-    char class_names_buf[256] = {};
 };

@@ -170,23 +170,6 @@ namespace rs2
 
         ImGui::PopStyleColor();
         ImGui::PopItemWidth();
-
-        // The overlay's names for the class ids, editable while streaming: a model uploaded to the camera keeps the
-        // built-in class ids, so its classes need their own names (e.g. "Box"). Applies from the next frame.
-        std::string const labels_txt = "Labels:";
-        ImGui::Text( "%s", labels_txt.c_str() );
-        if( ImGui::IsItemHovered() )
-            RsImGui::CustomTooltip( "Names of the detected classes, comma-separated by class id (e.g. \"Box\").\n"
-                                    "Empty uses the built-in names (Person, Face)." );
-        ImGui::SameLine();
-        ImGui::SetCursorPosX( combo_position_x );
-        ImGui::PushItemWidth( ImGui::GetContentRegionAvail().x - 25 );
-        if( ImGui::InputText( ( "##" + opt_model.id + "_labels" ).c_str(), objects->class_names_buf, sizeof( objects->class_names_buf ) ) )
-        {
-            std::lock_guard< std::mutex > lock( objects->mutex );
-            objects->class_names = objects->class_names_buf;
-        }
-        ImGui::PopItemWidth();
         return changed;
     }
 
