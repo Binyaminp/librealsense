@@ -4602,11 +4602,6 @@ namespace rs2
             objects_in_frame new_objects;
             unsigned int const count = odf.get_detection_count();
             auto const distance_source = objects->distance_source;
-            std::string class_names;
-            {
-                std::lock_guard< std::mutex > lock( objects->mutex );
-                class_names = objects->class_names;
-            }
 
             // Non-maximum suppression: sort by score, suppress overlapping same-class boxes
             static constexpr float NMS_IOU_THRESHOLD   = 0.55f;
@@ -4722,7 +4717,7 @@ namespace rs2
                 float const mean_depth
                     = minz_violation ? 0.f : pick_detection_distance( distance_source, hkr_depth_m, viewer_depth_m );
 
-                std::string name = object_class_label( class_names, det.class_id );
+                std::string name = object_type_to_string( static_cast< object_type >( det.class_id ) );
                 new_objects.emplace_back( obj_id++, name, normalized_color_bbox, mean_depth,
                                           hkr_depth_m, det.score,
                                           static_cast< object_type >( det.class_id ) );
