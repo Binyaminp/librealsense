@@ -13,7 +13,7 @@
 #   python custom_nn_overlay.py --package CustomNN.hkrp --threshold 0.5 --record demo.mp4
 #   python custom_nn_overlay.py --package CustomNN.hkrp --playback recording.db3
 #
-# Keys: q / Esc quits, t toggles mask / heat map, f toggles crop / squash framing.
+# Keys: q / Esc quits, t toggles mask / heat map, f toggles squash / crop framing (the camera squashes Color into the input).
 
 import argparse
 import json
@@ -80,7 +80,7 @@ def main():
     parser.add_argument( '--channel', type=int, default=0, help='channel of a multi-channel output; -1 for the max over channels' )
     parser.add_argument( '--threshold', type=float, default=0.5, help='mask threshold on the dequantised value' )
     parser.add_argument( '--color', default='640x480', help='Color resolution, WxH' )
-    parser.add_argument( '--squash', action='store_true', help='the camera squashes Color into the square input instead of cropping it' )
+    parser.add_argument( '--crop', action='store_true', help='draw over the centre square, for a camera that crops Color instead of squashing it' )
     parser.add_argument( '--heat', action='store_true', help='start in heat-map mode' )
     parser.add_argument( '--serial', help='camera serial number' )
     parser.add_argument( '--playback', help='play a recording instead of a camera' )
@@ -103,7 +103,7 @@ def main():
     pipe = rs.pipeline()
     pipe.start( cfg )
 
-    crop, heat = not args.squash, args.heat
+    crop, heat = args.crop, args.heat
     writer, last_map, last_note, stamps = None, None, '', []
     try:
         while True:
