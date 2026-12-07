@@ -20,11 +20,11 @@
   <rect x="262" y="100" width="190" height="140" rx="6" fill="#e6f1f6" stroke="#0077a3" stroke-width="1.5"/>
   <rect x="498" y="100" width="166" height="140" rx="6" fill="#fff" stroke="#e3e1dc"/>
   <g fill="#2c2c2c" font-size="18" font-weight="600" text-anchor="middle">
-    <text x="133" y="160">Color + Depth</text><text x="357" y="160">Your NN model</text><text x="581" y="160">Detections</text>
+    <text x="133" y="160">Color + Depth</text><text x="357" y="160">Object detector</text><text x="581" y="160">Detections</text>
   </g>
   <g fill="#6e6c65" font-size="14" text-anchor="middle">
     <text x="133" y="186">sensors</text>
-    <text x="357" y="186">loaded from .hkrp</text><text x="357" y="206">right on the camera</text>
+    <text x="357" y="186">with your trained</text><text x="357" y="206">weights (.hkrp)</text>
     <text x="581" y="186">class · score · box</text><text x="581" y="206">+ distance in meters</text>
   </g>
   <g stroke="#0077a3" stroke-width="2.5" fill="none" marker-end="url(#a)"><path d="M219 170H256"/><path d="M455 170H492"/></g>

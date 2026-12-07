@@ -46,7 +46,7 @@
 The camera runs the model. Your computer only reads the results.
 
 <p align="center">
-  <img src="img/nn-models/on-camera.svg" alt="The camera runs the model on its color and depth and sends only the detections over USB" width="100%"/>
+  <img src="img/nn-models/on-camera.svg" alt="The camera runs the object detector with your trained weights on its color and depth, and sends only the detections over USB" width="100%"/>
 </p>
 
 ## What you need
