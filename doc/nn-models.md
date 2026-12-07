@@ -48,7 +48,7 @@ The camera runs the model. Your computer only reads the results.
 ## What you need
 
 - [ ] A **RealSense D555, D585 or D585F**, connected over **USB**
-- [ ] The camera **unlocked**, with **firmware 7.61 or later** ([how to update](./viewer-sw-fw-update.md)). See [Unlocked cameras](#unlocked-cameras) below
+- [ ] **Firmware 7.61 or later** on the camera ([how to update](./viewer-sw-fw-update.md))
 - [ ] The **RealSense SDK** from the `development` branch, which includes `rs-nn-load` ([set it up](#set-up-the-sdk))
 - [ ] The **person detector** in ONNX format ([Step 1](#step-1---get-the-pre-trained-model))
 - [ ] **100 or more images** from the scenes where the camera will run, 8-bit RGB, in a zip, for the conversion
@@ -56,12 +56,6 @@ The camera runs the model. Your computer only reads the results.
 
 > [!NOTE]
 > D555 over Ethernet, D585 over GMSL, D585S and D535 can't load models.
-
-### Unlocked cameras
-
-In this release, models can only be loaded to unlocked cameras. Once the SDK is set up, run `rs-nn-load -l`: it lists your camera with `upload supported`, or says that it is locked. If it is locked, contact [RealSense support](https://realsenseai.com/support).
-
-<!-- TODO(author): say what "unlocked" means and how a user gets a camera unlocked -->
 
 ## Set up the SDK
 
@@ -300,7 +294,6 @@ The full program is the [object-detection example](../examples/object-detection/
 | --- | --- |
 | `NN model upload is not supported on this camera` | Use a D555, D585 or D585F over USB |
 | `NN model upload is not supported by this camera's firmware` | Update the firmware to 7.61 or later ([how](./viewer-sw-fw-update.md)) |
-| `... because it is locked` | See [Unlocked cameras](#unlocked-cameras) |
 | `stop Object Detection before uploading` | Close the Viewer or any app that streams Object Detection, then upload again |
 | `No NN loader device was found` | Check the USB cable and that `rs-nn-load -l` lists the camera |
 | Upload stopped halfway | Wait a minute, reconnect the camera and upload again |
