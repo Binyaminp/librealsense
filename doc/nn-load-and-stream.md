@@ -1,13 +1,18 @@
+<p align="center">
+  <img src="img/realsense-logo-light-mode.png#gh-light-mode-only" alt="RealSense" width="22%"/>
+  <img src="img/realsense-logo-dark-mode.png#gh-dark-mode-only" alt="RealSense" width="22%"/>
+</p>
+
 <h1 align="center">Load Your Model to the Camera and Stream It</h1>
 
 <p align="center">
-  You have a model package (<code>.hkrp</code>) from RealSense Perception. Load it to a <b>D555</b>, <b>D585</b> or <b>D585F</b> with the RealSense SDK, then stream what it detects, with the distance to each person in meters.
+  You have a model package (<code>.hkrp</code>) from RealSense Perception. Load it to a <b>D555</b>, <b>D585</b> or <b>D585F</b> with the RealSense SDK, then stream what it detects, with the distance to each object in meters.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Cameras-D555%20%7C%20D585%20%7C%20D585F-0071C5" alt="Cameras: D555, D585, D585F"/>
-  <img src="https://img.shields.io/badge/Firmware-7.61%2B-0071C5" alt="Firmware 7.61 or later"/>
-  <img src="https://img.shields.io/badge/Connection-USB-0071C5" alt="Connection: USB"/>
+  <img src="https://img.shields.io/badge/Cameras-D555%20%7C%20D585%20%7C%20D585F-0077a3" alt="Cameras: D555, D585, D585F"/>
+  <img src="https://img.shields.io/badge/Firmware-7.61%2B-0077a3" alt="Firmware 7.61 or later"/>
+  <img src="https://img.shields.io/badge/Connection-USB-0077a3" alt="Connection: USB"/>
 </p>
 
 > [!TIP]
@@ -21,7 +26,7 @@
 
 - [ ] A **RealSense D555, D585 or D585F**, connected over **USB**
 - [ ] **Firmware 7.61 or later** on the camera ([how to update](./viewer-sw-fw-update.md))
-- [ ] Your model package, for example `person-detector.hkrp`, downloaded from [RealSense Perception][perception-site]
+- [ ] Your model package, for example `my-detector.hkrp`, downloaded from [RealSense Perception][perception-site]
 - [ ] The **RealSense SDK** from the `development` branch, which includes `rs-nn-load` ([set it up](#set-up-the-sdk))
 
 > [!NOTE]
@@ -66,11 +71,11 @@ Stop any app that streams Object Detection, then:
 
 ```sh
 rs-nn-load -l                          # list cameras that accept models
-rs-nn-load -f person-detector.hkrp     # upload; add -s <serial> if more than one is connected
+rs-nn-load -f my-detector.hkrp     # upload; add -s <serial> if more than one is connected
 ```
 
 <p align="center">
-  <img src="img/nn-models/terminal.svg" alt="rs-nn-load lists a D585, uploads person-detector.hkrp and the camera reconnects with the new model" width="85%"/>
+  <img src="img/nn-models/terminal.svg" alt="rs-nn-load lists a D585, uploads my-detector.hkrp and the camera reconnects with the new model" width="85%"/>
 </p>
 
 The camera installs the model, resets and comes back with it. When `rs-nn-load` prints `reconnected with the new NN model`, it's done. The model is written to the camera's flash, so it stays after a power-off.
@@ -98,7 +103,7 @@ if not supported:
     raise SystemExit(reason)
 
 # Blocks until the model is installed, then the camera resets and reconnects
-loader.nn_upload("person-detector.hkrp", callback=lambda p: print(f"\r{p:.0%}", end=""))
+loader.nn_upload("my-detector.hkrp", callback=lambda p: print(f"\r{p:.0%}", end=""))
 ```
 
 </details>
@@ -120,7 +125,7 @@ int main() try
     if( ! loader || ! loader.is_upload_supported( &reason ) )
         throw std::runtime_error( reason.empty() ? "This camera can't load models" : reason );
 
-    std::ifstream file( "person-detector.hkrp", std::ios::binary );
+    std::ifstream file( "my-detector.hkrp", std::ios::binary );
     std::vector< uint8_t > package( ( std::istreambuf_iterator< char >( file ) ), std::istreambuf_iterator< char >() );
 
     // Blocks until the model is installed, then the camera resets and reconnects
@@ -142,8 +147,10 @@ The [nn-load example](../examples/nn-load) also waits for the camera to reconnec
 
 The camera sends its results on the **Object Detection** stream. Each detection has a **class**, a **score** (0 - 100), a **bounding box** in color image pixels and the **distance** to the object in meters. The model runs on the color image, so always turn on the Color stream with it.
 
+The class is a number: the index of the object class your model was trained on. In the pre-trained detector, 0 is a person. Your app maps the numbers to names, as `CLASS_LABELS` does in [object_detection_example.py](../wrappers/python/examples/object_detection_example.py).
+
 <p align="center">
-  <img src="img/nn-models/streaming.svg" alt="Illustration: people in the color image with boxes labeled Person, score and distance" width="85%"/>
+  <img src="img/nn-models/streaming.svg" alt="Illustration: detected people and a box in the color image, each labeled with class, score and distance" width="85%"/>
 </p>
 
 ### In the RealSense Viewer
@@ -244,7 +251,7 @@ The full program is the [object-detection example](../examples/object-detection/
 <details>
 <summary><b>Can I load the same model to several cameras?</b></summary>
 
-Yes. Run `rs-nn-load -f person-detector.hkrp -s <serial>` once for each camera. `rs-nn-load -l` lists their serial numbers.
+Yes. Run `rs-nn-load -f my-detector.hkrp -s <serial>` once for each camera. `rs-nn-load -l` lists their serial numbers.
 </details>
 
 <details>

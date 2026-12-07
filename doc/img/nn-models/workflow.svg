@@ -1,57 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#07111F"/><stop offset="1" stop-color="#0E2A4D"/>
-    </linearGradient>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 0L10 5L0 10z" fill="#22D3EE"/>
-    </marker>
-  </defs>
-  <rect width="1200" height="300" rx="16" fill="url(#bg)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" font-family="Manrope, Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif">
+  <rect width="1200" height="300" rx="6" fill="#f7f6f4"/>
+  <clipPath id="c0"><rect x="24" y="24" width="276" height="252" rx="6"/></clipPath>
+  <rect x="24" y="24" width="276" height="252" rx="6" fill="#fff" stroke="#e3e1dc"/>
+  <rect x="24" y="24" width="276" height="4" fill="#0298cd" clip-path="url(#c0)"/>
 
-  <g stroke-width="2">
-    <rect x="24" y="40" width="262" height="220" rx="14" fill="#0E1F36" stroke="#2C5282"/>
-    <rect x="316" y="40" width="262" height="220" rx="14" fill="#0E1F36" stroke="#2C5282"/>
-    <rect x="608" y="40" width="262" height="220" rx="14" fill="#0E1F36" stroke="#2C5282"/>
-    <rect x="900" y="40" width="276" height="220" rx="14" fill="#0B2A36" stroke="#22D3EE"/>
-  </g>
+  <text x="48" y="70" fill="#0077a3" font-size="14" font-weight="700" letter-spacing="0.6">STEP 1</text>
+  <g transform="translate(244 46) scale(1.3333)" fill="none" stroke="#0077a3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></g>
+  <text x="48" y="112" fill="#2c2c2c" font-size="21" font-weight="600">Get a model</text>
+  <text x="48" y="144" fill="#6e6c65" font-size="15">Start from our object</text>
+  <text x="48" y="166" fill="#6e6c65" font-size="15">detector, which finds</text>
+  <text x="48" y="188" fill="#6e6c65" font-size="15">people out of the box</text>
+  <rect x="48" y="216" width="228" height="32" rx="4" fill="#f7f6f4" stroke="#e3e1dc"/>
+  <text x="162" y="237" fill="#2c2c2c" font-size="13.5" font-weight="600" font-family="Fira Code, Consolas, Menlo, DejaVu Sans Mono, monospace" text-anchor="middle">detector.onnx</text>
+  <clipPath id="c1"><rect x="316" y="24" width="276" height="252" rx="6"/></clipPath>
+  <rect x="316" y="24" width="276" height="252" rx="6" fill="#fff" stroke="#e3e1dc"/>
+  <rect x="316" y="24" width="276" height="4" fill="#864399" clip-path="url(#c1)"/>
 
-  <g stroke="#22D3EE" stroke-width="3" fill="none" marker-end="url(#arrow)">
-    <path d="M289 150H310"/><path d="M581 150H602"/><path d="M873 150H894"/>
-  </g>
+  <text x="340" y="70" fill="#0077a3" font-size="14" font-weight="700" letter-spacing="0.6">STEP 2</text>
+  <g transform="translate(536 46) scale(1.3333)" fill="none" stroke="#0077a3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></g>
+  <text x="340" y="112" fill="#2c2c2c" font-size="21" font-weight="600">Train it</text>
+  <text x="340" y="144" fill="#6e6c65" font-size="15">Fine-tune it on images</text>
+  <text x="340" y="166" fill="#6e6c65" font-size="15">of your own objects,</text>
+  <text x="340" y="188" fill="#6e6c65" font-size="15">then export it to ONNX</text>
+  <rect x="340" y="216" width="228" height="32" rx="4" fill="#f7f6f4" stroke="#e3e1dc"/>
+  <text x="454" y="237" fill="#2c2c2c" font-size="13.5" font-weight="600" font-family="Fira Code, Consolas, Menlo, DejaVu Sans Mono, monospace" text-anchor="middle">my-detector.onnx</text>
+  <clipPath id="c2"><rect x="608" y="24" width="276" height="252" rx="6"/></clipPath>
+  <rect x="608" y="24" width="276" height="252" rx="6" fill="#fff" stroke="#e3e1dc"/>
+  <rect x="608" y="24" width="276" height="4" fill="#d95159" clip-path="url(#c2)"/>
 
-  <g font-size="18" font-weight="700" text-anchor="middle" fill="#07111F">
-    <circle cx="62" cy="80" r="20" fill="#22D3EE"/><text x="62" y="86">1</text>
-    <circle cx="354" cy="80" r="20" fill="#22D3EE"/><text x="354" y="86">2</text>
-    <circle cx="646" cy="80" r="20" fill="#22D3EE"/><text x="646" y="86">3</text>
-    <circle cx="938" cy="80" r="20" fill="#22D3EE"/><text x="938" y="86">4</text>
-  </g>
+  <text x="632" y="70" fill="#0077a3" font-size="14" font-weight="700" letter-spacing="0.6">STEP 3</text>
+  <g transform="translate(828 46) scale(1.3333)" fill="none" stroke="#0077a3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15"/><path d="M4 20v-5h5"/></g>
+  <text x="632" y="112" fill="#2c2c2c" font-size="21" font-weight="600">Convert</text>
+  <text x="632" y="144" fill="#6e6c65" font-size="15">Upload the ONNX and</text>
+  <text x="632" y="166" fill="#6e6c65" font-size="15">100+ calibration images.</text>
+  <text x="632" y="188" fill="#6e6c65" font-size="15">Ready in 20 min – 2.5 h</text>
+  <rect x="632" y="216" width="228" height="32" rx="4" fill="#f7f6f4" stroke="#e3e1dc"/>
+  <text x="746" y="237" fill="#2c2c2c" font-size="13.5" font-weight="600" font-family="Fira Code, Consolas, Menlo, DejaVu Sans Mono, monospace" text-anchor="middle">my-detector.hkrp</text>
+  <clipPath id="c3"><rect x="900" y="24" width="276" height="252" rx="6"/></clipPath>
+  <rect x="900" y="24" width="276" height="252" rx="6" fill="#fff" stroke="#e3e1dc"/>
+  <rect x="900" y="24" width="276" height="4" fill="#a2bc30" clip-path="url(#c3)"/>
 
-  <g fill="#F1F5FB" font-size="20" font-weight="700">
-    <text x="92" y="87">Get a model</text>
-    <text x="384" y="87">Train it</text>
-    <text x="676" y="87">Convert</text>
-    <text x="968" y="87">Load &amp; run</text>
-  </g>
-  <g fill="#9FB3CC" font-size="15">
-    <text x="44" y="128">Choose a pre-trained</text>
-    <text x="44" y="150">model, e.g. the person</text>
-    <text x="44" y="172">detector (416 × 416)</text>
-    <text x="336" y="128">Fine-tune it on your</text>
-    <text x="336" y="150">own images, then export</text>
-    <text x="336" y="172">it to ONNX</text>
-    <text x="628" y="128">Upload the ONNX and</text>
-    <text x="628" y="150">100+ calibration images.</text>
-    <text x="628" y="172">Ready in 20 min – 2.5 h</text>
-    <text x="920" y="128">rs-nn-load puts it on the</text>
-    <text x="920" y="150">camera, which streams</text>
-    <text x="920" y="172">what it detects</text>
-  </g>
-
-  <g font-size="14" font-weight="600" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" text-anchor="middle">
-    <rect x="44" y="206" width="222" height="30" rx="15" fill="#13304F"/><text x="155" y="226" fill="#7DD3FC">person-detector.onnx</text>
-    <rect x="336" y="206" width="222" height="30" rx="15" fill="#13304F"/><text x="447" y="226" fill="#7DD3FC">person-detector.onnx</text>
-    <rect x="628" y="206" width="222" height="30" rx="15" fill="#13304F"/><text x="739" y="226" fill="#7DD3FC">person-detector.hkrp</text>
-    <rect x="920" y="206" width="236" height="30" rx="15" fill="#13304F"/><text x="1038" y="226" fill="#7DD3FC">detections + distance</text>
-  </g>
+  <text x="924" y="70" fill="#0077a3" font-size="14" font-weight="700" letter-spacing="0.6">STEP 4</text>
+  <g transform="translate(1120 46) scale(1.3333)" fill="none" stroke="#0077a3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="2"/><circle cx="8" cy="12.5" r="2.2"/><circle cx="16" cy="12.5" r="2.2"/><path d="M12 7V4"/></g>
+  <text x="924" y="112" fill="#2c2c2c" font-size="21" font-weight="600">Load &amp; run</text>
+  <text x="924" y="144" fill="#6e6c65" font-size="15">rs-nn-load puts it on the</text>
+  <text x="924" y="166" fill="#6e6c65" font-size="15">camera, which streams</text>
+  <text x="924" y="188" fill="#6e6c65" font-size="15">what it detects</text>
+  <rect x="924" y="216" width="228" height="32" rx="4" fill="#f7f6f4" stroke="#e3e1dc"/>
+  <text x="1038" y="237" fill="#2c2c2c" font-size="13.5" font-weight="600" font-family="Fira Code, Consolas, Menlo, DejaVu Sans Mono, monospace" text-anchor="middle">detections + distance</text>
 </svg>

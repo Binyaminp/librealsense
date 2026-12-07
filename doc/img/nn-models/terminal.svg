@@ -1,19 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="350" viewBox="0 0 1000 350" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="14">
-  <rect width="1000" height="350" rx="12" fill="#0B1220"/>
-  <path d="M0 12a12 12 0 0 1 12-12h976a12 12 0 0 1 12 12v24H0z" fill="#1C2536"/>
-  <circle cx="22" cy="18" r="6" fill="#FF5F57"/><circle cx="42" cy="18" r="6" fill="#FEBC2E"/><circle cx="62" cy="18" r="6" fill="#28C840"/>
-  <text x="500" y="23" fill="#8A97AD" font-size="13" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">rs-nn-load</text>
-  <g fill="#D6DEEB">
-    <text x="22" y="66"><tspan fill="#22C55E">$</tspan> rs-nn-load -l</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="350" viewBox="0 0 1000 350" font-family="Fira Code, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="14">
+  <defs>
+    <linearGradient id="rainbow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0298cd"/><stop offset="0.143" stop-color="#446db3"/><stop offset="0.286" stop-color="#864399"/>
+      <stop offset="0.429" stop-color="#c81880"/><stop offset="0.571" stop-color="#d95159"/><stop offset="0.714" stop-color="#ea8a32"/>
+      <stop offset="0.857" stop-color="#fbc40b"/><stop offset="1" stop-color="#a2bc30"/>
+    </linearGradient>
+    <clipPath id="t"><rect width="1000" height="350" rx="6"/></clipPath>
+  </defs>
+  <rect width="1000" height="350" rx="6" fill="#2c2c2c"/>
+  <rect width="1000" height="4" fill="url(#rainbow)" clip-path="url(#t)"/>
+  <text x="22" y="30" fill="#a8a59e" font-size="13" font-family="Manrope, Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif">rs-nn-load</text>
+  <g fill="#efeeec">
+    <text x="22" y="66"><tspan fill="#74b944">$</tspan> rs-nn-load -l</text>
     <text x="22" y="90">Connected NN loader devices:</text>
-    <text x="22" y="114">1) RealSense D585 s/n 541522320235, firmware version: 7.61.47203.18002, <tspan fill="#22C55E">upload supported</tspan></text>
-    <text x="22" y="158"><tspan fill="#22C55E">$</tspan> rs-nn-load -f person-detector.hkrp</text>
-    <text x="22" y="182">Uploading person-detector.hkrp to RealSense D585 s/n 541522320235.</text>
-    <text x="22" y="206" fill="#FEBC2E">Please don't disconnect the device!</text>
+    <text x="22" y="114">1) RealSense D585 s/n 541522320235, firmware version: 7.61.47203.18002, <tspan fill="#74b944">upload supported</tspan></text>
+    <text x="22" y="158"><tspan fill="#74b944">$</tspan> rs-nn-load -f my-detector.hkrp</text>
+    <text x="22" y="182">Uploading my-detector.hkrp to RealSense D585 s/n 541522320235.</text>
+    <text x="22" y="206" fill="#fbc40b">Please don't disconnect the device!</text>
     <text x="22" y="230">NN model upload progress: 90[%]</text>
     <text x="22" y="254">Writing the model to the camera, this can take about 15 seconds...</text>
     <text x="22" y="278">NN model upload progress: 100[%]</text>
     <text x="22" y="302">NN model installed, waiting for the device to reconnect...</text>
-    <text x="22" y="326" fill="#22D3EE">Device 541522320235 reconnected with the new NN model</text>
+    <text x="22" y="326" fill="#4cc3ee">Device 541522320235 reconnected with the new NN model</text>
   </g>
 </svg>
