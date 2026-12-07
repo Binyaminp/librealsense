@@ -5,7 +5,7 @@
 <h1 align="center">Run Your Own AI Model on a RealSense Camera</h1>
 
 <p align="center">
-  Fine-tune a person detector on your own images, load it to a <b>D555</b>, <b>D585</b> or <b>D585F</b>, and stream what it detects, with the distance to each person in meters.
+  Train one of our pre-trained models on your own images, load it to a <b>D555</b>, <b>D585</b> or <b>D585F</b>, and stream what it detects, with the distance to each person in meters.
 </p>
 
 <p align="center">
@@ -27,15 +27,15 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="img/nn-models/workflow-narrow.svg"/>
-  <img src="img/nn-models/workflow.svg" alt="1. Get the model, 2. Fine-tune (optional), 3. Convert, 4. Load and stream" width="100%"/>
+  <img src="img/nn-models/workflow.svg" alt="1. Get a model, 2. Train it, 3. Convert, 4. Load and run" width="100%"/>
 </picture>
 
 | Step | Where | You get |
 | :---: | --- | --- |
-| **1. Get the model** | [RealSense AI Models][model-zoo] | `person-detector.onnx`, the pre-trained person detector |
-| **2. Fine-tune** *(optional)* | Your own training setup, following the [training guide][training-guide] | `person-detector.onnx`, trained on your images |
-| **3. Convert** | [RealSense Perception][convert] | `person-detector.hkrp`, the package the camera loads |
-| **4. Load & stream** | **librealsense** (this repo): [Load and stream](./nn-load-and-stream.md) | The camera streams what your model detects |
+| **1. Get a pre-trained model** | [RealSense AI Models][model-zoo] | `person-detector.onnx`, the pre-trained person detector |
+| **2. Train it on your data** | Your own training setup, following the [training guide][training-guide] | `person-detector.onnx`, trained on your images |
+| **3. Convert it for the camera** | [RealSense Perception][convert] | `person-detector.hkrp`, the package the camera loads |
+| **4. Load it and run it** | **librealsense** (this repo): [Load and stream](./nn-load-and-stream.md) | The camera streams what your model detects |
 
 The camera runs the model. Your computer only reads the results.
 
@@ -46,6 +46,7 @@ The camera runs the model. Your computer only reads the results.
 ## What you need
 
 - [ ] A **RealSense D555, D585 or D585F**, connected over **USB**, with **firmware 7.61 or later** ([how to update](./viewer-sw-fw-update.md))
+- [ ] A **pre-trained model** in ONNX from [Step 1](#step-1---get-a-pre-trained-model), trained on your images in [Step 2](#step-2---train-it-on-your-data)
 - [ ] **100 or more images** from the scenes where the camera will run, 8-bit RGB, in a zip, for the conversion
 - [ ] An account on [RealSense Perception][perception-site], to convert
 - [ ] The **RealSense SDK** from the `development` branch, to load the model ([set it up](./nn-load-and-stream.md#set-up-the-sdk))
@@ -53,26 +54,23 @@ The camera runs the model. Your computer only reads the results.
 > [!NOTE]
 > D555 over Ethernet, D585 over GMSL, D585S and D535 can't load models.
 
-## Step 1 - Get the pre-trained model
+## Step 1 - Get a pre-trained model
 
-Download the **person detector** in ONNX format from [RealSense AI Models][model-zoo]: **DAMO-YOLO Nano-middle**, 416 × 416 input, one class (person). This guide calls the file `person-detector.onnx`.
+Choose one of our pre-trained models in [RealSense AI Models][model-zoo]. Each model's page shows what it detects, how accurate it is and what it was trained on. Today that is the **person detector**: DAMO-YOLO Nano-middle, 416 × 416 input, one class. More models will follow. This guide calls its file `person-detector.onnx`.
 
-> [!TIP]
-> If the pre-trained detector already works well in your scenes, skip to [Step 3](#step-3---convert-it-for-the-camera).
+## Step 2 - Train it on your data
 
-## Step 2 - Fine-tune it on your data (optional)
-
-Train the detector on images from your own scenes, following the [training guide][training-guide]. Keep the network, the 416 × 416 input and the single class, and export to ONNX with **raw outputs** (no post-processing such as NMS, which merges overlapping boxes; the camera does that) at **batch size 1**. Other networks are not supported yet.
+Fine-tune the model for your scenes with your own images, then export it to ONNX, as its [training guide][training-guide] shows. Keep its network and its input size: the conversion checks that it still fits the camera. Networks of your own are not supported yet.
 
 ## Step 3 - Convert it for the camera
 
-On [RealSense Perception][convert], upload your ONNX model (up to 512 MB) and a zip of 100 or more **calibration images** (up to 2 GB): 8-bit RGB images from your scenes, which the conversion uses to tune the model to the camera's hardware. It takes **20 minutes to 2.5 hours**, and you get an email when your package, `person-detector.hkrp`, is ready.
+On [RealSense Perception][convert], upload your ONNX model (up to 512 MB) and a zip of 100 or more **calibration images** (up to 2 GB): 8-bit RGB images from your scenes, so the model is tuned for what the camera will see. It takes **20 minutes to 2.5 hours**, and you get an email when your package, `person-detector.hkrp`, is ready.
 
 <p align="center">
   <a href="https://rs-claw-01.realsenseai.com:8443/convert/"><img src="https://img.shields.io/badge/Convert%20a%20model-%E2%86%92-22D3EE?style=for-the-badge" alt="Convert a model"/></a>
 </p>
 
-## Step 4 - Load it to the camera and stream
+## Step 4 - Load it and run it
 
 Load the package with `rs-nn-load` from this SDK, then stream the detections in the RealSense Viewer or your own code:
 
