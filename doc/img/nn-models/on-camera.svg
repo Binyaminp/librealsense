@@ -42,11 +42,10 @@
   <!-- Host -->
   <rect x="812" y="40" width="358" height="240" rx="16" fill="#0E1F36" stroke="#2C5282" stroke-width="2"/>
   <text x="838" y="76" fill="#9FB3CC" font-size="15" font-weight="700" letter-spacing="2">YOUR COMPUTER</text>
-  <rect x="838" y="100" width="306" height="44" rx="10" fill="#13304F"/>
-  <text x="856" y="128" fill="#F1F5FB" font-size="16" font-weight="600">librealsense · rs2::pipeline</text>
-  <rect x="838" y="154" width="148" height="44" rx="10" fill="#13304F"/>
-  <text x="912" y="182" fill="#F1F5FB" font-size="15" text-anchor="middle">Viewer</text>
-  <rect x="996" y="154" width="148" height="44" rx="10" fill="#13304F"/>
-  <text x="1070" y="182" fill="#F1F5FB" font-size="15" text-anchor="middle">Your app</text>
-  <text x="838" y="240" fill="#22C55E" font-size="15" font-weight="600">No GPU needed: the host only reads results</text>
+  <rect x="838" y="118" width="306" height="44" rx="10" fill="#13304F"/>
+  <text x="856" y="146" fill="#F1F5FB" font-size="16" font-weight="600">librealsense · rs2::pipeline</text>
+  <rect x="838" y="184" width="148" height="44" rx="10" fill="#13304F"/>
+  <text x="912" y="212" fill="#F1F5FB" font-size="15" text-anchor="middle">Viewer</text>
+  <rect x="996" y="184" width="148" height="44" rx="10" fill="#13304F"/>
+  <text x="1070" y="212" fill="#F1F5FB" font-size="15" text-anchor="middle">Your app</text>
 </svg>

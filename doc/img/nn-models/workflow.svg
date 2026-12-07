@@ -9,51 +9,49 @@
   </defs>
   <rect width="1200" height="300" rx="16" fill="url(#bg)"/>
 
-  <g id="cards" stroke-width="2">
-    <rect x="30" y="40" width="250" height="220" rx="14" fill="#0E1F36" stroke="#2C5282"/>
-    <rect x="320" y="40" width="250" height="220" rx="14" fill="#0E1F36" stroke="#2C5282" stroke-dasharray="7 6"/>
-    <rect x="610" y="40" width="250" height="220" rx="14" fill="#0E1F36" stroke="#2C5282"/>
-    <rect x="900" y="40" width="270" height="220" rx="14" fill="#0B2A36" stroke="#22D3EE"/>
+  <g stroke-width="2">
+    <rect x="24" y="40" width="262" height="220" rx="14" fill="#0E1F36" stroke="#2C5282"/>
+    <rect x="316" y="40" width="262" height="220" rx="14" fill="#0E1F36" stroke="#2C5282" stroke-dasharray="7 6"/>
+    <rect x="608" y="40" width="262" height="220" rx="14" fill="#0E1F36" stroke="#2C5282"/>
+    <rect x="900" y="40" width="276" height="220" rx="14" fill="#0B2A36" stroke="#22D3EE"/>
   </g>
 
   <g stroke="#22D3EE" stroke-width="3" fill="none" marker-end="url(#arrow)">
-    <path d="M284 150H314"/><path d="M574 150H604"/><path d="M864 150H894"/>
+    <path d="M289 150H310"/><path d="M581 150H602"/><path d="M873 150H894"/>
   </g>
 
-  <!-- step badges -->
   <g font-size="18" font-weight="700" text-anchor="middle" fill="#07111F">
-    <circle cx="70" cy="80" r="20" fill="#22D3EE"/><text x="70" y="86">1</text>
-    <circle cx="360" cy="80" r="20" fill="#22D3EE"/><text x="360" y="86">2</text>
-    <circle cx="650" cy="80" r="20" fill="#22D3EE"/><text x="650" y="86">3</text>
-    <circle cx="940" cy="80" r="20" fill="#22D3EE"/><text x="940" y="86">4</text>
+    <circle cx="62" cy="80" r="20" fill="#22D3EE"/><text x="62" y="86">1</text>
+    <circle cx="354" cy="80" r="20" fill="#22D3EE"/><text x="354" y="86">2</text>
+    <circle cx="646" cy="80" r="20" fill="#22D3EE"/><text x="646" y="86">3</text>
+    <circle cx="938" cy="80" r="20" fill="#22D3EE"/><text x="938" y="86">4</text>
   </g>
 
-  <g fill="#F1F5FB" font-size="21" font-weight="700">
-    <text x="100" y="87">Get the model</text>
-    <text x="390" y="87">Fine-tune</text>
-    <text x="680" y="87">Convert</text>
-    <text x="970" y="87">Load &amp; stream</text>
+  <g fill="#F1F5FB" font-size="20" font-weight="700">
+    <text x="92" y="87">Get the model</text>
+    <text x="384" y="87">Fine-tune</text>
+    <text x="676" y="87">Convert</text>
+    <text x="968" y="87">Load &amp; stream</text>
   </g>
   <g fill="#9FB3CC" font-size="15">
-    <text x="50" y="128">Pre-trained person</text>
-    <text x="50" y="150">detector, DAMO-YOLO</text>
-    <text x="50" y="172">Nano-middle, 416 × 416</text>
-    <text x="340" y="128">Optional: train on your</text>
-    <text x="340" y="150">own images, export to</text>
-    <text x="340" y="172">ONNX (raw outputs, batch 1)</text>
-    <text x="630" y="128">Upload ONNX + 100 or more</text>
-    <text x="630" y="150">images of your scenes.</text>
-    <text x="630" y="172">Ready in 20 min – 2.5 h</text>
-    <text x="920" y="128">rs-nn-load puts the package</text>
-    <text x="920" y="150">on the camera, which then</text>
-    <text x="920" y="172">streams its detections</text>
+    <text x="44" y="128">Download the pre-trained</text>
+    <text x="44" y="150">person detector</text>
+    <text x="44" y="172">(DAMO-YOLO, 416 × 416)</text>
+    <text x="336" y="128">Optional: train it on</text>
+    <text x="336" y="150">your own images, export</text>
+    <text x="336" y="172">it to ONNX</text>
+    <text x="628" y="128">Upload the ONNX and</text>
+    <text x="628" y="150">100+ calibration images.</text>
+    <text x="628" y="172">Ready in 20 min – 2.5 h</text>
+    <text x="920" y="128">rs-nn-load puts it on the</text>
+    <text x="920" y="150">camera, which streams</text>
+    <text x="920" y="172">what it detects</text>
   </g>
 
-  <!-- output chips -->
-  <g font-size="14" font-weight="600" font-family="Consolas, Menlo, monospace">
-    <rect x="50" y="206" width="132" height="30" rx="15" fill="#13304F"/><text x="116" y="226" fill="#7DD3FC" text-anchor="middle">Model zoo</text>
-    <rect x="340" y="206" width="132" height="30" rx="15" fill="#13304F"/><text x="406" y="226" fill="#7DD3FC" text-anchor="middle">model.onnx</text>
-    <rect x="630" y="206" width="132" height="30" rx="15" fill="#13304F"/><text x="696" y="226" fill="#7DD3FC" text-anchor="middle">model.hkrp</text>
-    <rect x="920" y="206" width="132" height="30" rx="15" fill="#13304F"/><text x="986" y="226" fill="#7DD3FC" text-anchor="middle">librealsense</text>
+  <g font-size="14" font-weight="600" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" text-anchor="middle">
+    <rect x="44" y="206" width="222" height="30" rx="15" fill="#13304F"/><text x="155" y="226" fill="#7DD3FC">person-detector.onnx</text>
+    <rect x="336" y="206" width="222" height="30" rx="15" fill="#13304F"/><text x="447" y="226" fill="#7DD3FC">person-detector.onnx</text>
+    <rect x="628" y="206" width="222" height="30" rx="15" fill="#13304F"/><text x="739" y="226" fill="#7DD3FC">person-detector.hkrp</text>
+    <rect x="920" y="206" width="236" height="30" rx="15" fill="#13304F"/><text x="1038" y="226" fill="#7DD3FC">detections + distance</text>
   </g>
 </svg>

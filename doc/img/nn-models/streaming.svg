@@ -20,17 +20,17 @@
   <g fill="#556B8A">
     <circle cx="330" cy="168" r="30"/><rect x="295" y="200" width="70" height="170" rx="26"/>
     <circle cx="660" cy="190" r="22"/><rect x="634" y="214" width="52" height="124" rx="20"/>
-    <circle cx="858" cy="232" r="16"/><rect x="839" y="250" width="38" height="92" rx="15"/>
+    <circle cx="800" cy="232" r="16"/><rect x="781" y="250" width="38" height="92" rx="15"/>
   </g>
 
   <g stroke="#22C55E" stroke-width="3" fill="none">
     <rect x="280" y="128" width="100" height="250" rx="3"/>
     <rect x="624" y="160" width="72" height="182" rx="3"/>
-    <rect x="830" y="208" width="56" height="140" rx="3"/>
+    <rect x="772" y="208" width="56" height="140" rx="3"/>
   </g>
-  <g font-size="15" font-weight="700" fill="#04210F">
-    <rect x="280" y="104" width="172" height="24" rx="3" fill="#22C55E"/><text x="287" y="121">Person 93%  1.35 m</text>
-    <rect x="624" y="136" width="172" height="24" rx="3" fill="#22C55E"/><text x="631" y="153">Person 88%  2.80 m</text>
-    <rect x="800" y="184" width="172" height="24" rx="3" fill="#22C55E"/><text x="807" y="201">Person 71%  4.12 m</text>
+  <g font-size="14" font-weight="700" fill="#04210F">
+    <rect x="280" y="104" width="200" height="24" rx="3" fill="#22C55E"/><text x="288" y="121">Person 93% · 1.35 m</text>
+    <rect x="624" y="136" width="200" height="24" rx="3" fill="#22C55E"/><text x="632" y="153">Person 88% · 2.80 m</text>
+    <rect x="772" y="184" width="200" height="24" rx="3" fill="#22C55E"/><text x="780" y="201">Person 71% · 4.12 m</text>
   </g>
 </svg>

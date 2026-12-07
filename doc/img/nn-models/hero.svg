@@ -19,33 +19,33 @@
   <rect width="1280" height="400" rx="18" fill="url(#bg)"/>
   <rect width="1280" height="400" rx="18" fill="url(#grid)"/>
 
-  <!-- Title block -->
-  <text x="72" y="120" fill="#22D3EE" font-size="20" font-weight="600" letter-spacing="3">REALSENSE PERCEPTION</text>
-  <text x="72" y="182" fill="#F1F5FB" font-size="50" font-weight="700">Your AI model.</text>
-  <text x="72" y="242" fill="#F1F5FB" font-size="50" font-weight="700">Running on the camera.</text>
-  <text x="72" y="292" fill="#9FB3CC" font-size="21">Fine-tune, convert and load NN weights to D555 / D585 —</text>
-  <text x="72" y="322" fill="#9FB3CC" font-size="21">then stream detections with distance, straight from the device.</text>
+  <!-- What the page does -->
+  <text x="64" y="150" fill="#F1F5FB" font-size="40" font-weight="700">Load a fine-tuned</text>
+  <text x="64" y="202" fill="#F1F5FB" font-size="40" font-weight="700">person detector onto</text>
+  <text x="64" y="254" fill="#22D3EE" font-size="40" font-weight="700">D555 · D585 · D585F</text>
+  <text x="64" y="304" fill="#9FB3CC" font-size="20">The camera runs it and streams each person</text>
+  <text x="64" y="332" fill="#9FB3CC" font-size="20">it finds, with the distance in meters.</text>
 
   <!-- Detection scene -->
-  <rect x="770" y="58" width="440" height="200" rx="10" fill="#0B1B30" stroke="#24476F"/>
+  <rect x="740" y="50" width="490" height="210" rx="10" fill="#0B1B30" stroke="#24476F"/>
   <g fill="#1F3554">
-    <circle cx="880" cy="118" r="18"/><rect x="860" y="138" width="40" height="80" rx="14"/>
-    <circle cx="1080" cy="126" r="15"/><rect x="1063" y="143" width="34" height="68" rx="12"/>
+    <circle cx="830" cy="124" r="18"/><rect x="810" y="144" width="40" height="80" rx="14"/>
+    <circle cx="1060" cy="132" r="15"/><rect x="1043" y="149" width="34" height="68" rx="12"/>
   </g>
-  <rect x="846" y="92" width="68" height="134" rx="3" fill="none" stroke="#22C55E" stroke-width="3"/>
-  <rect x="846" y="70" width="158" height="22" rx="3" fill="#22C55E"/>
-  <text x="853" y="86" fill="#04210F" font-size="14" font-weight="700">Person 91%  1.42 m</text>
-  <rect x="1052" y="104" width="56" height="114" rx="3" fill="none" stroke="#22C55E" stroke-width="3"/>
-  <rect x="1046" y="82" width="158" height="22" rx="3" fill="#22C55E"/>
-  <text x="1053" y="98" fill="#04210F" font-size="14" font-weight="700">Person 84%  3.07 m</text>
+  <rect x="796" y="98" width="68" height="134" rx="3" fill="none" stroke="#22C55E" stroke-width="3"/>
+  <rect x="796" y="74" width="200" height="24" rx="3" fill="#22C55E"/>
+  <text x="804" y="91" fill="#04210F" font-size="14" font-weight="700">Person 91% · 1.42 m</text>
+  <rect x="1032" y="110" width="56" height="114" rx="3" fill="none" stroke="#22C55E" stroke-width="3"/>
+  <rect x="1012" y="86" width="200" height="24" rx="3" fill="#22C55E"/>
+  <text x="1020" y="103" fill="#04210F" font-size="14" font-weight="700">Person 84% · 3.07 m</text>
 
   <!-- Camera -->
-  <ellipse cx="990" cy="322" rx="230" ry="60" fill="url(#glow)"/>
-  <rect x="830" y="290" width="320" height="64" rx="32" fill="url(#body)" stroke="#3A4E6C" stroke-width="2"/>
-  <circle cx="880" cy="322" r="17" fill="#05080D" stroke="#4B5F7E" stroke-width="2"/>
-  <circle cx="1100" cy="322" r="17" fill="#05080D" stroke="#4B5F7E" stroke-width="2"/>
-  <circle cx="1030" cy="322" r="11" fill="#05080D" stroke="#4B5F7E" stroke-width="2"/>
-  <rect x="932" y="308" width="72" height="28" rx="5" fill="#0B2540" stroke="#22D3EE" stroke-width="2"/>
-  <text x="968" y="327" fill="#22D3EE" font-size="14" font-weight="700" text-anchor="middle">NN</text>
-  <path d="M968 290 V262" stroke="#22D3EE" stroke-width="2" stroke-dasharray="4 4"/>
+  <ellipse cx="985" cy="322" rx="230" ry="60" fill="url(#glow)"/>
+  <rect x="825" y="290" width="320" height="64" rx="32" fill="url(#body)" stroke="#3A4E6C" stroke-width="2"/>
+  <circle cx="875" cy="322" r="17" fill="#05080D" stroke="#4B5F7E" stroke-width="2"/>
+  <circle cx="1095" cy="322" r="17" fill="#05080D" stroke="#4B5F7E" stroke-width="2"/>
+  <circle cx="1025" cy="322" r="11" fill="#05080D" stroke="#4B5F7E" stroke-width="2"/>
+  <rect x="927" y="308" width="72" height="28" rx="5" fill="#0B2540" stroke="#22D3EE" stroke-width="2"/>
+  <text x="963" y="327" fill="#22D3EE" font-size="14" font-weight="700" text-anchor="middle">NN</text>
+  <path d="M963 290V262" stroke="#22D3EE" stroke-width="2" stroke-dasharray="4 4"/>
 </svg>
