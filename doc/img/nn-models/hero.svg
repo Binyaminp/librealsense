@@ -30,7 +30,7 @@
     <rect x="816" y="98" width="68" height="134" rx="2"/><rect x="1032" y="152" width="80" height="74" rx="2"/>
   </g>
   <g font-size="14" font-weight="700" fill="#fff">
-    <rect x="816" y="74" width="200" height="24" rx="2" fill="#0077a3"/><text x="824" y="91">Person 91% · 1.42 m</text>
+    <rect x="816" y="74" width="130" height="24" rx="2" fill="#0077a3"/><text x="824" y="91">91% · 1.42 m</text>
     <rect x="1032" y="128" width="130" height="24" rx="2" fill="#0077a3"/><text x="1040" y="145">84% · 3.07 m</text>
   </g>
 
