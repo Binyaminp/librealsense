@@ -16,7 +16,7 @@
 </p>
 
 > [!TIP]
-> No `.hkrp` file yet? Start with [Run Your Own AI Model on a RealSense Camera](./nn-models.md) to train the detector and convert its weights.
+> No `.hkrp` file yet? Start with [Train the RealSense Object Detector on Your Data](./nn-models.md) to train the detector and convert its weights.
 
 **Contents:** [What you need](#what-you-need) · [Set up the SDK](#set-up-the-sdk) · [Load the weights](#load-the-weights) · [Stream the detections](#stream-the-detections) · [Troubleshooting](#troubleshooting) · [FAQ](#faq) · [Learn more](#learn-more)
 
@@ -264,7 +264,7 @@ For the SDK and `rs-nn-load`, open an [issue on GitHub](https://github.com/reals
 
 | Resource | What it's for |
 | --- | --- |
-| :house: [Run Your Own AI Model on a RealSense Camera](./nn-models.md) | The whole workflow, from training the detector to converting its weights |
+| :house: [Train the RealSense Object Detector on Your Data](./nn-models.md) | The whole workflow, from training the detector to converting its weights |
 | :globe_with_meridians: [RealSense Perception][perception-site] | Convert models and read the full guides |
 | :wrench: [`rs-nn-load` tool](../tools/nn-load/readme.md) | All the upload flags |
 | :computer: [nn-load example](../examples/nn-load) | Upload weights and print the detections, in C++ |

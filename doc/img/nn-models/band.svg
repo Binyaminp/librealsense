@@ -9,7 +9,7 @@
   </defs>
   <rect width="1200" height="180" rx="6" fill="#2c2c2c"/>
   <rect y="176" width="1200" height="4" fill="url(#rainbow)" clip-path="url(#b)"/>
-  <text x="56" y="80" fill="#fff" font-size="30" font-weight="600">Ready to see your model on a camera?</text>
+  <text x="56" y="80" fill="#fff" font-size="30" font-weight="600">Ready to see your detector on a camera?</text>
   <text x="56" y="116" fill="#d6d4cf" font-size="18">Start with a ready model, or convert the one you have.</text>
   <rect x="872" y="62" width="272" height="56" rx="2" fill="#fff"/>
   <text x="1008" y="97" fill="#2c2c2c" font-size="18" font-weight="600" text-anchor="middle">Convert a model →</text>

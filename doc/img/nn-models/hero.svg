@@ -14,9 +14,9 @@
   <rect width="1280" height="4" fill="url(#rainbow)" clip-path="url(#frame)"/>
 
   <text x="64" y="112" fill="#0077a3" font-size="16" font-weight="700" letter-spacing="1">D555 · D585 · D585F</text>
-  <text x="64" y="172" fill="url(#title)" font-size="44" font-weight="600" letter-spacing="-0.5">Your model, trained on</text>
-  <text x="64" y="228" fill="url(#title)" font-size="44" font-weight="600" letter-spacing="-0.5">your data, running on</text>
-  <text x="64" y="284" fill="url(#title)" font-size="44" font-weight="600" letter-spacing="-0.5">your camera</text>
+  <text x="64" y="172" fill="url(#title)" font-size="44" font-weight="600" letter-spacing="-0.5">Our object detector,</text>
+  <text x="64" y="228" fill="url(#title)" font-size="44" font-weight="600" letter-spacing="-0.5">trained on your data,</text>
+  <text x="64" y="284" fill="url(#title)" font-size="44" font-weight="600" letter-spacing="-0.5">running on your camera</text>
   <text x="64" y="330" fill="#6e6c65" font-size="20">The camera finds the objects you trained it on, with their distance.</text>
 
   <!-- camera view -->

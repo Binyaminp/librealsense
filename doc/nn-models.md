@@ -4,10 +4,10 @@
 </p>
 
 <p align="center">
-  <img src="img/nn-models/hero.svg" alt="Your model, trained on your data, running on your D555, D585 or D585F" width="100%"/>
+  <img src="img/nn-models/hero.svg" alt="Our object detector, trained on your data, running on your D555, D585 or D585F" width="100%"/>
 </p>
 
-<h1 align="center">Run Your Own AI Model on a RealSense Camera</h1>
+<h1 align="center">Train the RealSense Object Detector on Your Data</h1>
 
 <p align="center">
   Start from our pre-trained object detector, train it to find your own objects, load it to a <b>D555</b>, <b>D585</b> or <b>D585F</b>, and stream what it detects, with the distance to each object in meters.
@@ -41,7 +41,7 @@
 | **1. Get a pre-trained model** | [RealSense AI Models][model-zoo] | `detector.onnx`, our pre-trained object detector (finds people) |
 | **2. Train it on your data** | Your own training setup, following the [training guide][training-guide] | `my-detector.onnx`, trained to find your objects |
 | **3. Convert it for the camera** | [RealSense Perception][convert] | `my-detector.hkrp`, the package the camera loads |
-| **4. Load it and run it** | **librealsense** (this repo): [Load and stream](./nn-load-and-stream.md) | The camera streams what your model detects |
+| **4. Load it and run it** | **librealsense** (this repo): [Load and stream](./nn-load-and-stream.md) | The camera streams what the detector finds |
 
 The camera runs the model. Your computer only reads the results.
 
@@ -100,7 +100,7 @@ rs-nn-load -f my-detector.hkrp
 ---
 
 <p align="center">
-  <a href="https://rs-claw-01.realsenseai.com:8443/convert/"><img src="img/nn-models/band.svg" alt="Ready to see your model on a camera? Convert a model" width="100%"/></a>
+  <a href="https://rs-claw-01.realsenseai.com:8443/convert/"><img src="img/nn-models/band.svg" alt="Ready to see your detector on a camera? Convert a model" width="100%"/></a>
 </p>
 
 <!-- RealSense Perception site links: update when the site is published, together with the button links at the top and in Step 3 and the band link above -->
