@@ -35,6 +35,6 @@
   * [D435i depth camera with IMU](./d435i.md) - An introduction to the D435i depth camera and it's IMU
   * [Perception on D5x5 cameras](./perception.md) - Depth mapping streams and params, and object detection
   * [Your own AI model on D555 / D585](./nn-models.md) - Fine-tune, convert and load NN weights to the camera, then stream its detections
-    * [Load and stream](./nn-load-and-stream.md) - Load a model package with `rs-nn-load` and stream its detections
+    * [Load and stream](./nn-load-and-stream.md) - Load your trained weights with `rs-nn-load` and stream the detections
 * [Record and Playback](./record-and-playback.md) - SDK Record and Playback functionality using `.db3` (ROS2 rosbag2) file format
 * [Record and Playback (Legacy ROS1)](./record-and-playback-legacy-ros1.md) - Legacy documentation for the ROS1 `.bag` file format

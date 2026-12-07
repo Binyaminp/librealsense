@@ -3,7 +3,7 @@
 ## Overview
 This example uploads an NN model package from the Perception Service to a camera, waits for the camera to reset with the new model, then prints its object detections for 10 seconds.
 
-Step-by-step guide: [Load Your Model to the Camera and Stream It](../../doc/nn-load-and-stream.md).
+Step-by-step guide: [Load Your Trained Weights and Stream Detections](../../doc/nn-load-and-stream.md).
 
 ## Supported Cameras
 D585 and D585F over USB, unlocked, with firmware that supports NN model upload. Other cameras, including D555, D535 and D585S, and D585 over GMSL, don't support it. Run `rs-nn-load -l` to check a camera.

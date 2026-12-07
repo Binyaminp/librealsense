@@ -85,7 +85,7 @@ rs-nn-load -f my-detector.hkrp
 ```
 
 <p align="center">
-  <a href="./nn-load-and-stream.md"><img src="https://img.shields.io/badge/Load%20%26%20stream%20your%20model-%E2%86%92-0077a3?style=for-the-badge" alt="Load and stream your model"/></a>
+  <a href="./nn-load-and-stream.md"><img src="https://img.shields.io/badge/Load%20weights%20%26%20stream-%E2%86%92-0077a3?style=for-the-badge" alt="Load your weights and stream"/></a>
 </p>
 
 ## Learn more

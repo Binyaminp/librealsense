@@ -3,10 +3,10 @@
   <img src="img/realsense-logo-dark-mode.png#gh-dark-mode-only" alt="RealSense" width="22%"/>
 </p>
 
-<h1 align="center">Load Your Model to the Camera and Stream It</h1>
+<h1 align="center">Load Your Trained Weights and Stream Detections</h1>
 
 <p align="center">
-  You have a model package (<code>.hkrp</code>) from RealSense Perception. Load it to a <b>D555</b>, <b>D585</b> or <b>D585F</b> with the RealSense SDK, then stream what it detects, with the distance to each object in meters.
+  You trained our object detector on your data and converted it into a weights package (<code>.hkrp</code>) on RealSense Perception. Load it to a <b>D555</b>, <b>D585</b> or <b>D585F</b> with the RealSense SDK, and the camera's detector runs with your weights. Then stream what it detects, with the distance to each object in meters.
 </p>
 
 <p align="center">
@@ -16,9 +16,9 @@
 </p>
 
 > [!TIP]
-> No `.hkrp` file yet? Start with [Run Your Own AI Model on a RealSense Camera](./nn-models.md) to get, fine-tune and convert a model.
+> No `.hkrp` file yet? Start with [Run Your Own AI Model on a RealSense Camera](./nn-models.md) to train the detector and convert its weights.
 
-**Contents:** [What you need](#what-you-need) · [Set up the SDK](#set-up-the-sdk) · [Load the model](#load-the-model) · [Stream the detections](#stream-the-detections) · [Troubleshooting](#troubleshooting) · [FAQ](#faq) · [Learn more](#learn-more)
+**Contents:** [What you need](#what-you-need) · [Set up the SDK](#set-up-the-sdk) · [Load the weights](#load-the-weights) · [Stream the detections](#stream-the-detections) · [Troubleshooting](#troubleshooting) · [FAQ](#faq) · [Learn more](#learn-more)
 
 ---
 
@@ -26,11 +26,11 @@
 
 - [ ] A **RealSense D555, D585 or D585F**, connected over **USB**
 - [ ] **Firmware 7.61 or later** on the camera ([how to update](./viewer-sw-fw-update.md))
-- [ ] Your model package, for example `my-detector.hkrp`, downloaded from [RealSense Perception][perception-site]
+- [ ] Your weights package, for example `my-detector.hkrp`, downloaded from [RealSense Perception][perception-site]
 - [ ] The **RealSense SDK** from the `development` branch, which includes `rs-nn-load` ([set it up](#set-up-the-sdk))
 
 > [!NOTE]
-> D555 over Ethernet, D585 over GMSL, D585S and D535 can't load models.
+> D555 over Ethernet, D585 over GMSL, D585S and D535 can't load weights.
 
 ## Set up the SDK
 
@@ -65,23 +65,23 @@ Run `rs-nn-load` and `realsense-viewer` from `build\Release`.
 
 For the first-time setup (Linux udev rules and kernel, Windows drivers), see [Linux](./installation.md) and [Windows](./installation_windows.md).
 
-## Load the model
+## Load the weights
 
 Stop any app that streams Object Detection, then:
 
 ```sh
-rs-nn-load -l                          # list cameras that accept models
+rs-nn-load -l                          # list cameras that accept weights
 rs-nn-load -f my-detector.hkrp     # upload; add -s <serial> if more than one is connected
 ```
 
 <p align="center">
-  <img src="img/nn-models/terminal.svg" alt="rs-nn-load lists a D585, uploads my-detector.hkrp and the camera reconnects with the new model" width="85%"/>
+  <img src="img/nn-models/terminal.svg" alt="rs-nn-load lists a D585, uploads my-detector.hkrp and the camera reconnects with the new weights" width="85%"/>
 </p>
 
 The camera installs the model, resets and comes back with it. When `rs-nn-load` prints `reconnected with the new NN model`, it's done. The model is written to the camera's flash, so it stays after a power-off.
 
 > [!WARNING]
-> Don't disconnect the camera during the upload. If the upload doesn't complete, wait a minute before reconnecting the camera, as it may still be writing the model, then upload again.
+> Don't disconnect the camera during the upload. If the upload doesn't complete, wait a minute before reconnecting the camera, as it may still be writing the weights, then upload again.
 
 All the flags are in the [`rs-nn-load` readme](../tools/nn-load/readme.md).
 
@@ -95,14 +95,14 @@ import pyrealsense2 as rs
 
 dev = rs.context().query_devices()[0]
 if not dev.is_nn_loader():
-    raise SystemExit("This camera can't load models")
+    raise SystemExit("This camera can't load weights")
 
 loader = dev.as_nn_loader()
 supported, reason = loader.is_upload_supported()
 if not supported:
     raise SystemExit(reason)
 
-# Blocks until the model is installed, then the camera resets and reconnects
+# Blocks until the weights are installed, then the camera resets and reconnects
 loader.nn_upload("my-detector.hkrp", callback=lambda p: print(f"\r{p:.0%}", end=""))
 ```
 
@@ -123,12 +123,12 @@ int main() try
     rs2::nn_loader loader( ctx.query_devices().front() );
     std::string reason;
     if( ! loader || ! loader.is_upload_supported( &reason ) )
-        throw std::runtime_error( reason.empty() ? "This camera can't load models" : reason );
+        throw std::runtime_error( reason.empty() ? "This camera can't load weights" : reason );
 
     std::ifstream file( "my-detector.hkrp", std::ios::binary );
     std::vector< uint8_t > package( ( std::istreambuf_iterator< char >( file ) ), std::istreambuf_iterator< char >() );
 
-    // Blocks until the model is installed, then the camera resets and reconnects
+    // Blocks until the weights are installed, then the camera resets and reconnects
     loader.nn_upload( package, []( float progress ) { std::cout << "\r" << int( progress * 100 ) << "%"; } );
     return EXIT_SUCCESS;
 }
@@ -145,9 +145,9 @@ The [nn-load example](../examples/nn-load) also waits for the camera to reconnec
 
 ## Stream the detections
 
-The camera sends its results on the **Object Detection** stream. Each detection has a **class**, a **score** (0 - 100), a **bounding box** in color image pixels and the **distance** to the object in meters. The model runs on the color image, so always turn on the Color stream with it.
+The camera sends its results on the **Object Detection** stream. Each detection has a **class**, a **score** (0 - 100), a **bounding box** in color image pixels and the **distance** to the object in meters. The detector runs on the color image, so always turn on the Color stream with it.
 
-The class is a number: the index of the object class your model was trained on. In the pre-trained detector, 0 is a person. Your app maps the numbers to names, as `CLASS_LABELS` does in [object_detection_example.py](../wrappers/python/examples/object_detection_example.py).
+The class is a number: the index of the object class you trained the detector on. In the pre-trained detector, 0 is a person. Your app maps the numbers to names, as `CLASS_LABELS` does in [object_detection_example.py](../wrappers/python/examples/object_detection_example.py).
 
 <p align="center">
   <img src="img/nn-models/streaming.svg" alt="Illustration: detected people and an object in the color image, each labeled with score and distance" width="85%"/>
@@ -249,7 +249,7 @@ The full program is the [object-detection example](../examples/object-detection/
 ## FAQ
 
 <details>
-<summary><b>Can I load the same model to several cameras?</b></summary>
+<summary><b>Can I load the same weights to several cameras?</b></summary>
 
 Yes. Run `rs-nn-load -f my-detector.hkrp -s <serial>` once for each camera. `rs-nn-load -l` lists their serial numbers.
 </details>
@@ -264,10 +264,10 @@ For the SDK and `rs-nn-load`, open an [issue on GitHub](https://github.com/reals
 
 | Resource | What it's for |
 | --- | --- |
-| :house: [Run Your Own AI Model on a RealSense Camera](./nn-models.md) | The whole workflow, from getting a model to converting it |
+| :house: [Run Your Own AI Model on a RealSense Camera](./nn-models.md) | The whole workflow, from training the detector to converting its weights |
 | :globe_with_meridians: [RealSense Perception][perception-site] | Convert models and read the full guides |
 | :wrench: [`rs-nn-load` tool](../tools/nn-load/readme.md) | All the upload flags |
-| :computer: [nn-load example](../examples/nn-load) | Upload a model and print its detections, in C++ |
+| :computer: [nn-load example](../examples/nn-load) | Upload weights and print the detections, in C++ |
 | :dart: [object-detection example](../examples/object-detection) | Stream detections, in C++ |
 | :snake: [object_detection_example.py](../wrappers/python/examples/object_detection_example.py) | Draw detections on the live image, in Python |
 | :books: [Perception streams on D555 / D585](./perception.md) | The Perception sensor, its streams and their rules |
