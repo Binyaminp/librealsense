@@ -148,11 +148,16 @@ The camera sends its results on the **Object Detection** stream. Each detection 
 
 ### In the RealSense Viewer
 
-1. Run `realsense-viewer`.
-2. Turn on the **Color** stream.
-3. Turn on **Object Detection**. In the Viewer it is under the camera's **Perception** sensor (the camera's group of perception streams, not the RealSense Perception website).
+<img src="img/nn-models/viewer-controls.png" align="right" width="300" alt="Viewer panel: RGB Camera on; Perception on with Object Detection ticked"/>
 
-The Viewer draws the detections on the color image.
+1. Run `realsense-viewer`.
+2. Turn **RGB Camera** on. This starts the **Color** stream.
+3. Expand **Perception**, the camera's sensor for perception streams (not the RealSense Perception website). Tick **Object Detection** and untick **Point Cloud**, which is ticked by default.
+4. Turn **Perception** on.
+
+The Viewer draws the detections on the Color view. Object Detection doesn't get a view of its own.
+
+<br clear="all"/>
 
 ### In your own code
 
@@ -231,7 +236,7 @@ The full program is the [object-detection example](../examples/object-detection/
 | `No NN loader device was found` | Check the USB cable and that `rs-nn-load -l` lists the camera |
 | Upload stopped halfway | Wait a minute, reconnect the camera and upload again |
 | Python: `AttributeError: ... has no attribute 'is_nn_loader'` (or `object_detection`) | Python found an older `pyrealsense2`; set `PYTHONPATH` as in [Set up the SDK](#set-up-the-sdk) |
-| Viewer: `Object detection needs a Color stream running` | Turn on Color first |
+| Viewer: `Object detection needs a Color stream running` | Turn **RGB Camera** on first, then **Perception** |
 | Object Detection won't start on a D585 with two color sensors | Turn off dual RGB rectification, the setting that aligns the two color images ([stream rules](./perception.md#stream-rules)) |
 
 ## FAQ
