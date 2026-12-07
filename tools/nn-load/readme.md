@@ -3,6 +3,8 @@
 ## Goal
 `rs-nn-load` is a console application for uploading an NN model package from the Perception Service to a camera.
 
+New to loading models? Start with [Run Your Own AI Model on a RealSense Camera](../../doc/nn-models.md).
+
 ## Supported Cameras
 D585 and D585F over USB, unlocked, with firmware that supports NN model upload. Other cameras, including D555, D535 and D585S, and D585 over GMSL, don't support it. Run `rs-nn-load -l` to check a camera.
 

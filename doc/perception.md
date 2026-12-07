@@ -216,3 +216,5 @@ Python examples in [wrappers/python/examples](../wrappers/python/examples):
 ## Object Detection
 
 The perception sensor streams object detection frames (`rs2::object_detection_frame`).
+
+To run your own fine-tuned detector on the camera, see [Run Your Own AI Model on a RealSense Camera](./nn-models.md).

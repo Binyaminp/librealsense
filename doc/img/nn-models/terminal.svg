@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="330" viewBox="0 0 1000 330" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="14">
+  <rect width="1000" height="330" rx="12" fill="#0B1220"/>
+  <path d="M0 12a12 12 0 0 1 12-12h976a12 12 0 0 1 12 12v24H0z" fill="#1C2536"/>
+  <circle cx="22" cy="18" r="6" fill="#FF5F57"/><circle cx="42" cy="18" r="6" fill="#FEBC2E"/><circle cx="62" cy="18" r="6" fill="#28C840"/>
+  <text x="500" y="23" fill="#8A97AD" font-size="13" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif">rs-nn-load</text>
+  <g fill="#D6DEEB">
+    <text x="22" y="70"><tspan fill="#22C55E">$</tspan> rs-nn-load -l</text>
+    <text x="22" y="96">Connected NN loader devices:</text>
+    <text x="22" y="122">1) RealSense D585 s/n 541522320235, firmware version: 7.61.47203.18002, <tspan fill="#22C55E">upload supported</tspan></text>
+    <text x="22" y="170"><tspan fill="#22C55E">$</tspan> rs-nn-load -f person-detector.hkrp</text>
+    <text x="22" y="196">Uploading person-detector.hkrp to RealSense D585 s/n 541522320235. <tspan fill="#FEBC2E">Please don't disconnect the device!</tspan></text>
+    <text x="22" y="222">NN model upload progress: 100[%]</text>
+    <text x="22" y="248">NN model installed, waiting for the device to reconnect...</text>
+    <text x="22" y="274" fill="#22D3EE">Device 541522320235 reconnected with the new NN model</text>
+    <text x="22" y="304"><tspan fill="#22C55E">$</tspan> <tspan fill="#D6DEEB">▍</tspan></text>
+  </g>
+</svg>

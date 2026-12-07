@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" viewBox="0 0 1000 470" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="room" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1B2B44"/><stop offset="0.62" stop-color="#22385A"/><stop offset="0.62" stop-color="#2A3A4F"/><stop offset="1" stop-color="#1A2433"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="470" rx="12" fill="#11161F"/>
+  <!-- window chrome -->
+  <rect x="0" y="0" width="1000" height="36" rx="12" fill="#1E2532"/>
+  <rect x="0" y="24" width="1000" height="12" fill="#1E2532"/>
+  <text x="18" y="24" fill="#C9D3E2" font-size="14" font-weight="600">Color  ·  Object Detection</text>
+  <text x="982" y="24" fill="#8A97AD" font-size="13" text-anchor="end">1280 × 720 · 30 FPS</text>
+
+  <!-- scene -->
+  <rect x="16" y="48" width="968" height="406" rx="6" fill="url(#room)"/>
+  <rect x="80" y="90" width="150" height="160" rx="4" fill="#2B4469" opacity="0.6"/>
+  <rect x="740" y="80" width="190" height="130" rx="4" fill="#2B4469" opacity="0.6"/>
+  <rect x="560" y="250" width="170" height="80" rx="6" fill="#33465F"/>
+
+  <g fill="#556B8A">
+    <circle cx="330" cy="168" r="30"/><rect x="295" y="200" width="70" height="170" rx="26"/>
+    <circle cx="660" cy="190" r="22"/><rect x="634" y="214" width="52" height="124" rx="20"/>
+    <circle cx="858" cy="232" r="16"/><rect x="839" y="250" width="38" height="92" rx="15"/>
+  </g>
+
+  <g stroke="#22C55E" stroke-width="3" fill="none">
+    <rect x="280" y="128" width="100" height="250" rx="3"/>
+    <rect x="624" y="160" width="72" height="182" rx="3"/>
+    <rect x="830" y="208" width="56" height="140" rx="3"/>
+  </g>
+  <g font-size="15" font-weight="700" fill="#04210F">
+    <rect x="280" y="104" width="172" height="24" rx="3" fill="#22C55E"/><text x="287" y="121">Person 93%  1.35 m</text>
+    <rect x="624" y="136" width="172" height="24" rx="3" fill="#22C55E"/><text x="631" y="153">Person 88%  2.80 m</text>
+    <rect x="800" y="184" width="172" height="24" rx="3" fill="#22C55E"/><text x="807" y="201">Person 71%  4.12 m</text>
+  </g>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#07111F"/><stop offset="1" stop-color="#0E2A4D"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#22D3EE"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="300" rx="16" fill="url(#bg)"/>
+
+  <g id="cards" stroke-width="2">
+    <rect x="30" y="40" width="250" height="220" rx="14" fill="#0E1F36" stroke="#2C5282"/>
+    <rect x="320" y="40" width="250" height="220" rx="14" fill="#0E1F36" stroke="#2C5282" stroke-dasharray="7 6"/>
+    <rect x="610" y="40" width="250" height="220" rx="14" fill="#0E1F36" stroke="#2C5282"/>
+    <rect x="900" y="40" width="270" height="220" rx="14" fill="#0B2A36" stroke="#22D3EE"/>
+  </g>
+
+  <g stroke="#22D3EE" stroke-width="3" fill="none" marker-end="url(#arrow)">
+    <path d="M284 150H314"/><path d="M574 150H604"/><path d="M864 150H894"/>
+  </g>
+
+  <!-- step badges -->
+  <g font-size="18" font-weight="700" text-anchor="middle" fill="#07111F">
+    <circle cx="70" cy="80" r="20" fill="#22D3EE"/><text x="70" y="86">1</text>
+    <circle cx="360" cy="80" r="20" fill="#22D3EE"/><text x="360" y="86">2</text>
+    <circle cx="650" cy="80" r="20" fill="#22D3EE"/><text x="650" y="86">3</text>
+    <circle cx="940" cy="80" r="20" fill="#22D3EE"/><text x="940" y="86">4</text>
+  </g>
+
+  <g fill="#F1F5FB" font-size="21" font-weight="700">
+    <text x="100" y="87">Get the model</text>
+    <text x="390" y="87">Fine-tune</text>
+    <text x="680" y="87">Convert</text>
+    <text x="970" y="87">Load &amp; stream</text>
+  </g>
+  <g fill="#9FB3CC" font-size="15">
+    <text x="50" y="128">Pre-trained person</text>
+    <text x="50" y="150">detector, DAMO-YOLO</text>
+    <text x="50" y="172">Nano-middle, 416 × 416</text>
+    <text x="340" y="128">Optional: train on your</text>
+    <text x="340" y="150">own images, export to</text>
+    <text x="340" y="172">ONNX (raw outputs, batch 1)</text>
+    <text x="630" y="128">Upload ONNX + 100 or more</text>
+    <text x="630" y="150">images of your scenes.</text>
+    <text x="630" y="172">Ready in 20 min – 2.5 h</text>
+    <text x="920" y="128">rs-nn-load puts the package</text>
+    <text x="920" y="150">on the camera, which then</text>
+    <text x="920" y="172">streams its detections</text>
+  </g>
+
+  <!-- output chips -->
+  <g font-size="14" font-weight="600" font-family="Consolas, Menlo, monospace">
+    <rect x="50" y="206" width="132" height="30" rx="15" fill="#13304F"/><text x="116" y="226" fill="#7DD3FC" text-anchor="middle">Model zoo</text>
+    <rect x="340" y="206" width="132" height="30" rx="15" fill="#13304F"/><text x="406" y="226" fill="#7DD3FC" text-anchor="middle">model.onnx</text>
+    <rect x="630" y="206" width="132" height="30" rx="15" fill="#13304F"/><text x="696" y="226" fill="#7DD3FC" text-anchor="middle">model.hkrp</text>
+    <rect x="920" y="206" width="132" height="30" rx="15" fill="#13304F"/><text x="986" y="226" fill="#7DD3FC" text-anchor="middle">librealsense</text>
+  </g>
+</svg>

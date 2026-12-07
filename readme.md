@@ -59,6 +59,7 @@ Drones | Skeletal and People Tracking | Facial Authentication |
 - **Open source SDK** with rich examples and wrappers (Python, ROS, C#, Unity and [more...](https://github.com/realsenseai/librealsense/tree/master/wrappers))
 - **Active developer community and defacto-standard 3D stereo camera for robotics**
 - **Cross-platform** support: Windows, Linux, macOS, Android, and Docker
+- **Your own AI model on the camera**: fine-tune a detector, load it to a D555 or D585 and stream its detections ([get started](doc/nn-models.md))
 
 ## Product Line
 
