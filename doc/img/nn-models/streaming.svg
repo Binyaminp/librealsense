@@ -22,6 +22,6 @@
   <g font-size="14" font-weight="700" fill="#fff">
     <rect x="280" y="104" width="200" height="24" rx="2" fill="#0077a3"/><text x="288" y="121">Person 93% · 1.35 m</text>
     <rect x="624" y="136" width="200" height="24" rx="2" fill="#0077a3"/><text x="632" y="153">Person 88% · 2.80 m</text>
-    <rect x="772" y="260" width="170" height="24" rx="2" fill="#0077a3"/><text x="780" y="277">Box 71% · 4.12 m</text>
+    <rect x="772" y="260" width="130" height="24" rx="2" fill="#0077a3"/><text x="780" y="277">71% · 4.12 m</text>
   </g>
 </svg>

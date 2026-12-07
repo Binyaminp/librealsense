@@ -150,7 +150,7 @@ The camera sends its results on the **Object Detection** stream. Each detection 
 The class is a number: the index of the object class your model was trained on. In the pre-trained detector, 0 is a person. Your app maps the numbers to names, as `CLASS_LABELS` does in [object_detection_example.py](../wrappers/python/examples/object_detection_example.py).
 
 <p align="center">
-  <img src="img/nn-models/streaming.svg" alt="Illustration: detected people and a box in the color image, each labeled with class, score and distance" width="85%"/>
+  <img src="img/nn-models/streaming.svg" alt="Illustration: detected people labeled with class, score and distance, and a detected object with score and distance" width="85%"/>
 </p>
 
 ### In the RealSense Viewer
