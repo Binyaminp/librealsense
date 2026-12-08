@@ -244,7 +244,7 @@ The full program is the [object-detection example](../examples/object-detection/
 | --- | --- |
 | `NN model upload is not supported on this camera` | Use a D555, D585 or D585F over USB |
 | `NN model upload is not supported by this camera's firmware` | Update the firmware to 7.61 or later ([how](./viewer-sw-fw-update.md)) |
-| `stop Object Detection before uploading` | Close the Viewer or any app that streams Object Detection, then upload again |
+| `stop the Object Detection stream before uploading` | Close the Viewer or any app that streams Object Detection, then upload again |
 | `No NN loader device was found` | Check the USB cable and that `rs-nn-load -l` lists the camera |
 | Upload stopped halfway | Wait a minute, reconnect the camera and upload again |
 | Python: `AttributeError: ... has no attribute 'is_nn_loader'` (or `object_detection`) | Python found an older `pyrealsense2`; set `PYTHONPATH` as in [Set up the SDK](#set-up-the-sdk) |
