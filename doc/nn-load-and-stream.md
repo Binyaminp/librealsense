@@ -3,6 +3,11 @@
   <img src="img/realsense-logo-dark-mode.png#gh-dark-mode-only" alt="RealSense" width="22%"/>
 </p>
 
+<picture>
+  <source media="(max-width: 600px)" srcset="img/nn-models/workflow-narrow.svg"/>
+  <img src="img/nn-models/workflow.svg" alt="1. Get a model, 2. Train it, 3. Convert, 4. Load and run" width="100%"/>
+</picture>
+
 <h1 align="center">Load Your Trained Weights and Stream Detections</h1>
 
 <p align="center">
@@ -16,7 +21,7 @@
 </p>
 
 > [!TIP]
-> No `.hkrp` file yet? Start with [Train the RealSense Object Detector on Your Data](./nn-models.md) to train the detector and convert its weights.
+> This page is **step 4**. No `.hkrp` file yet? Steps 1 - 3 are in [Train the RealSense Object Detector on Your Data](./nn-models.md).
 
 **Contents:** [What you need](#what-you-need) · [Set up the SDK](#set-up-the-sdk) · [Load the weights](#load-the-weights) · [Stream the detections](#stream-the-detections) · [Troubleshooting](#troubleshooting) · [FAQ](#faq) · [Learn more](#learn-more)
 
