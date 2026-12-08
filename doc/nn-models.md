@@ -106,5 +106,5 @@ rs-nn-load -f my-detector.hkrp
 <!-- RealSense Perception site links: update when the site is published, together with the button links at the top and in Step 3 and the band link above -->
 [perception-site]: https://rs-claw-01.realsenseai.com:8443/
 [convert]: https://rs-claw-01.realsenseai.com:8443/convert/
-[model-zoo]: http://10.189.198.77:4321/realsense-ai-models/
-[training-guide]: http://10.189.198.77:4321/realsense-ai-models/docs/detection/guides/training/
+[model-zoo]: https://rs-claw-01.realsenseai.com:8443/models/
+[training-guide]: https://rs-claw-01.realsenseai.com:8443/models/detection/docs/guides/training/
