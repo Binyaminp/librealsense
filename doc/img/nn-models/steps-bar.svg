@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="100" viewBox="0 0 1200 100" font-family="Manrope, Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif">
+  <defs><filter id="lift" x="-5%" y="-10%" width="110%" height="140%"><feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#000" flood-opacity="0.08"/></filter></defs>
+  <rect width="1200" height="100" rx="6" fill="#efeeec"/>
+  <clipPath id="s0"><rect x="16.0" y="16" width="283.0" height="68" rx="6"/></clipPath>
+  <rect x="16.5" y="16.5" width="282.0" height="67" rx="6" fill="#efeeec" stroke="#e3e1dc"/>
+  <rect x="16.0" y="16" width="283.0" height="3" fill="#0298cd" clip-path="url(#s0)"/>
+  <text x="30.3" y="44.6" fill="#0077a3" font-size="13" font-weight="600" letter-spacing="1.0">STEP 1</text>
+  <text x="30.3" y="67.7" fill="#2c2c2c" font-size="17" font-weight="600">Browse models</text>
+  <clipPath id="s1"><rect x="311.0" y="16" width="283.0" height="68" rx="6"/></clipPath>
+  <rect x="311.5" y="16.5" width="282.0" height="67" rx="6" fill="#efeeec" stroke="#e3e1dc"/>
+  <rect x="311.0" y="16" width="283.0" height="3" fill="#864399" clip-path="url(#s1)"/>
+  <text x="325.3" y="44.6" fill="#0077a3" font-size="13" font-weight="600" letter-spacing="1.0">STEP 2</text>
+  <text x="325.3" y="67.7" fill="#2c2c2c" font-size="17" font-weight="600">Train on your data</text>
+  <clipPath id="s2"><rect x="606.0" y="16" width="283.0" height="68" rx="6"/></clipPath>
+  <rect x="606.5" y="16.5" width="282.0" height="67" rx="6" fill="#efeeec" stroke="#e3e1dc"/>
+  <rect x="606.0" y="16" width="283.0" height="3" fill="#d95159" clip-path="url(#s2)"/>
+  <text x="620.3" y="44.6" fill="#0077a3" font-size="13" font-weight="600" letter-spacing="1.0">STEP 3</text>
+  <text x="620.3" y="67.7" fill="#2c2c2c" font-size="17" font-weight="600">Convert for the camera</text>
+  <clipPath id="s3"><rect x="901.0" y="16" width="283.0" height="68" rx="6"/></clipPath>
+  <rect x="901.5" y="16.5" width="282.0" height="67" rx="6" fill="#fff" stroke="#e3e1dc" filter="url(#lift)"/>
+  <rect x="901.0" y="16" width="283.0" height="4" fill="#a2bc30" clip-path="url(#s3)"/>
+  <text x="915.3" y="44.6" fill="#0077a3" font-size="13" font-weight="600" letter-spacing="1.0">STEP 4</text>
+  <text x="915.3" y="67.7" fill="#2c2c2c" font-size="17" font-weight="600">Load and run</text>
+</svg>

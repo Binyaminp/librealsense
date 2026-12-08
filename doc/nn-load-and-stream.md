@@ -4,8 +4,8 @@
 </p>
 
 <picture>
-  <source media="(max-width: 600px)" srcset="img/nn-models/workflow-narrow.svg"/>
-  <img src="img/nn-models/workflow.svg" alt="1. Get a model, 2. Train it, 3. Convert, 4. Load and run" width="100%"/>
+  <source media="(max-width: 600px)" srcset="img/nn-models/steps-bar-narrow.svg"/>
+  <img src="img/nn-models/steps-bar.svg" alt="Steps: 1. Browse models, 2. Train on your data, 3. Convert for the camera, 4. Load and run (this page)" width="100%"/>
 </picture>
 
 <h1 align="center">Load Your Trained Weights and Stream Detections</h1>

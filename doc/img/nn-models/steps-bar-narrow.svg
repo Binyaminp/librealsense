@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="116" viewBox="0 0 600 116" font-family="Manrope, Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif">
+  <defs><filter id="lift" x="-5%" y="-10%" width="110%" height="140%"><feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#000" flood-opacity="0.08"/></filter></defs>
+  <rect width="600" height="116" rx="6" fill="#efeeec"/>
+  <clipPath id="s0"><rect x="16.0" y="16" width="133.0" height="84" rx="6"/></clipPath>
+  <rect x="16.5" y="16.5" width="132.0" height="83" rx="6" fill="#efeeec" stroke="#e3e1dc"/>
+  <rect x="16.0" y="16" width="133.0" height="3" fill="#0298cd" clip-path="url(#s0)"/>
+  <text x="32.5" y="51.3" fill="#0077a3" font-size="15" font-weight="600" letter-spacing="1.2">STEP 1</text>
+  <text x="32.5" y="79.8" fill="#2c2c2c" font-size="21" font-weight="600">Browse</text>
+  <clipPath id="s1"><rect x="161.0" y="16" width="133.0" height="84" rx="6"/></clipPath>
+  <rect x="161.5" y="16.5" width="132.0" height="83" rx="6" fill="#efeeec" stroke="#e3e1dc"/>
+  <rect x="161.0" y="16" width="133.0" height="3" fill="#864399" clip-path="url(#s1)"/>
+  <text x="177.5" y="51.3" fill="#0077a3" font-size="15" font-weight="600" letter-spacing="1.2">STEP 2</text>
+  <text x="177.5" y="79.8" fill="#2c2c2c" font-size="21" font-weight="600">Train</text>
+  <clipPath id="s2"><rect x="306.0" y="16" width="133.0" height="84" rx="6"/></clipPath>
+  <rect x="306.5" y="16.5" width="132.0" height="83" rx="6" fill="#efeeec" stroke="#e3e1dc"/>
+  <rect x="306.0" y="16" width="133.0" height="3" fill="#d95159" clip-path="url(#s2)"/>
+  <text x="322.5" y="51.3" fill="#0077a3" font-size="15" font-weight="600" letter-spacing="1.2">STEP 3</text>
+  <text x="322.5" y="79.8" fill="#2c2c2c" font-size="21" font-weight="600">Convert</text>
+  <clipPath id="s3"><rect x="451.0" y="16" width="133.0" height="84" rx="6"/></clipPath>
+  <rect x="451.5" y="16.5" width="132.0" height="83" rx="6" fill="#fff" stroke="#e3e1dc" filter="url(#lift)"/>
+  <rect x="451.0" y="16" width="133.0" height="4" fill="#a2bc30" clip-path="url(#s3)"/>
+  <text x="467.5" y="51.3" fill="#0077a3" font-size="15" font-weight="600" letter-spacing="1.2">STEP 4</text>
+  <text x="467.5" y="79.8" fill="#2c2c2c" font-size="21" font-weight="600">Load</text>
+</svg>
