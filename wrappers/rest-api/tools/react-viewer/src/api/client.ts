@@ -12,6 +12,7 @@ import type {
   Extrinsics,
   SupportedStreamProfile,
   FirmwarePhase,
+  NnUploadSupport,
 } from './types'
 
 const API_BASE = `${BACKEND_ORIGIN}/api/v1`
@@ -118,6 +119,32 @@ class ApiClient {
     await this.postImage(deviceId, 'update', image)
     onStep('restarting')
     await this.waitForUpdateDevice(deviceId, false, 'Original device did not reconnect in time')
+  }
+
+  async getNnUploadSupport(deviceId: string): Promise<NnUploadSupport> {
+    return (await this.client.get<NnUploadSupport>(`/devices/${deviceId}/nn/upload_supported`)).data
+  }
+
+  /**
+   * Load NN weights (an .hkrp package) into the camera's object detector; their progress comes as nn_progress events.
+   * The SDK then resets the camera: this resolves once it is back, onRestarting telling when that wait starts.
+   */
+  async loadWeights(deviceId: string, pkg: Blob, onRestarting: () => void = () => {}): Promise<void> {
+    const headers = { 'Content-Type': 'application/octet-stream' }  // the body is the package itself
+    await this.client.post(`/devices/${deviceId}/nn/upload`, pkg, { headers })
+    onRestarting()
+    // Leaving is not always seen, as the restart can be quicker than the polling: only coming back is required
+    await this.waitForDevice(deviceId, false, 10_000).catch(() => undefined)
+    await this.waitForDevice(deviceId, true, 60_000)
+  }
+
+  /** Until the camera is listed (or not), polling every 500 ms */
+  private async waitForDevice(deviceId: string, listed: boolean, timeoutMs: number): Promise<void> {
+    for (const deadline = Date.now() + timeoutMs; Date.now() < deadline;) {
+      await new Promise((resolve) => setTimeout(resolve, 500))
+      if ((await this.client.get(`/devices/${deviceId}`).then(() => true, () => false)) === listed) return
+    }
+    throw new Error('The weights were loaded, but the camera did not reconnect in time. Reconnect it to run them')
   }
 
   /** Whether the camera is in recovery mode */

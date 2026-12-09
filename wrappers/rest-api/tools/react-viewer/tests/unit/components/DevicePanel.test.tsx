@@ -341,6 +341,85 @@ describe('DevicePanel', () => {
     })
   })
 
+  describe('Load Weights', () => {
+    const openMenu = async () =>
+      userEvent.click(await screen.findByTitle('Device actions'))
+
+    // A camera that takes NN weights, as the server answers for it
+    const nnCamera = (streaming = false) => {
+      server.use(http.get('/api/v1/devices/:deviceId/nn/upload_supported', () =>
+        HttpResponse.json({ available: true, supported: true, reason: '' })))
+      const device = createMockDevice()
+      const ds = createMockDeviceState(device, streaming
+        ? { nnWeights: true, sensorStreamingStatus: { 0: { sensor_index: 0, is_streaming: true } } }
+        : { nnWeights: true })
+      render(<DevicePanel />, {
+        initialStoreState: { devices: [device], deviceStates: { [device.device_id]: ds } },
+      })
+      return device
+    }
+
+    // Opens the dialog and picks a package in it; Load is enabled once the camera says it takes weights
+    const pickPackage = async () => {
+      await openMenu()
+      await userEvent.click(await screen.findByRole('button', { name: 'Load Weights…' }))
+      await userEvent.upload(screen.getByTestId('load-weights-file'), new File(['nn'], 'detector.hkrp'))
+    }
+    const loadEnabled = () => waitFor(() => expect(screen.getByRole('button', { name: 'Load' })).toBeEnabled())
+
+    it('is not offered on a camera without NN upload', async () => {
+      const device = createMockDevice()
+      const ds = createMockDeviceState(device, { nnWeights: false })
+      render(<DevicePanel />, {
+        initialStoreState: { devices: [device], deviceStates: { [device.device_id]: ds } },
+      })
+      await openMenu()
+      expect(screen.queryByRole('button', { name: 'Load Weights…' })).not.toBeInTheDocument()
+    })
+
+    it('is disabled while streaming', async () => {
+      nnCamera(true)
+      await openMenu()
+      expect(await screen.findByRole('button', { name: 'Load Weights…' })).toBeDisabled()
+    })
+
+    it('loads the picked package and follows the camera back', async () => {
+      const loadWeights = vi.spyOn(apiClient, 'loadWeights').mockResolvedValue()
+      const device = nnCamera()
+      await pickPackage()
+      expect(screen.getByText('detector.hkrp')).toBeInTheDocument()
+
+      await loadEnabled()
+      await userEvent.click(screen.getByRole('button', { name: 'Load' }))
+      expect(loadWeights).toHaveBeenCalledWith(device.device_id, expect.any(File), expect.any(Function))
+      expect(await screen.findByText('✓ The camera restarted with your weights')).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: 'Close' })).toBeEnabled()
+    })
+
+    it('shows why the camera refused the package', async () => {
+      vi.spyOn(apiClient, 'loadWeights').mockRejectedValue(
+        { response: { data: { detail: 'NN upload failed: the model file is not valid for this camera (-5)' } } })
+      nnCamera()
+      await pickPackage()
+      await loadEnabled()
+      await userEvent.click(screen.getByRole('button', { name: 'Load' }))
+      expect(await screen.findByText('Loading Failed')).toBeInTheDocument()
+      expect(screen.getByText(/not valid for this camera/)).toBeInTheDocument()
+    })
+
+    it('cannot load without a package, or when the camera says why not', async () => {
+      server.use(http.get('/api/v1/devices/:deviceId/nn/upload_supported', () =>
+        HttpResponse.json({ available: true, supported: false, reason: 'the camera is locked' })))
+      const device = createMockDevice()
+      render(<DevicePanel />, {
+        initialStoreState: { devices: [device], deviceStates: { [device.device_id]: createMockDeviceState(device, { nnWeights: true }) } },
+      })
+      await pickPackage()
+      expect(await screen.findByText('the camera is locked')).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: 'Load' })).toBeDisabled()
+    })
+  })
+
   describe('Resolution and FPS', () => {
     const row = (width: number, height: number, fps: number) =>
       ({ stream_type: 'depth', stream_index: 0, format: 'z16', width, height, fps, default: false })

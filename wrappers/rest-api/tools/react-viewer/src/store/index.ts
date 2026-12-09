@@ -438,6 +438,11 @@ isLoading: true,
       await get().fetchSensors(device.device_id)
       // Best-effort: a versions-DB outage shouldn't make opening a camera look like it failed.
       get().checkFirmwareUpdates(device.device_id).catch(() => {})
+      // No answer (an older server, the camera gone) leaves it unset: no Load Weights, as for a camera without them
+      apiClient.getNnUploadSupport(device.device_id).then(({ available }) => set((s) => {
+        const ds = s.deviceStates[device.device_id]
+        return ds ? { deviceStates: { ...s.deviceStates, [device.device_id]: { ...ds, nnWeights: available } } } : s
+      }), () => {})
       get().fetchDeviceControls(device.device_id).then(async () => {
         // The server starts every filter off; the viewer starts from the legacy viewer's. A filter
         // already on was chosen by a client (this one earlier, or another), so the server's are kept.

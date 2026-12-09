@@ -2,8 +2,8 @@
 # Copyright(c) 2026 RealSense, Inc. All Rights Reserved.
 
 from fastapi import APIRouter
-from app.api.endpoints import (advanced_mode, colorizer, devices, events, filters, firmware, frames, health, hwm, options,
-                               sensors, streams, system)
+from app.api.endpoints import (advanced_mode, colorizer, devices, events, filters, firmware, frames, health, hwm, nn,
+                               options, sensors, streams, system)
 
 api_router = APIRouter()
 api_router.include_router(health.router, tags=["health"])
@@ -15,6 +15,7 @@ api_router.include_router(filters.router, prefix="/devices/{device_id}/sensors/{
 api_router.include_router(firmware.router, prefix="/devices/{device_id}/firmware", tags=["firmware"])
 api_router.include_router(frames.router, prefix="/devices/{device_id}/frames", tags=["frames"])
 api_router.include_router(hwm.router, prefix="/devices/{device_id}/hwm", tags=["hwm"])
+api_router.include_router(nn.router, prefix="/devices/{device_id}/nn", tags=["nn"])
 api_router.include_router(sensors.router, prefix="/devices/{device_id}/sensors", tags=["sensors"])
 api_router.include_router(options.router, prefix="/devices/{device_id}/sensors/{sensor_index}/options", tags=["options"])
 api_router.include_router(streams.router, prefix="/devices/{device_id}/stream", tags=["streams"])

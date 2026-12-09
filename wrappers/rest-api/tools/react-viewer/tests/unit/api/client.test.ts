@@ -176,6 +176,33 @@ describe('API Client', () => {
     })
   })
 
+  describe('Load Weights', () => {
+    it('posts the package, then waits for the camera to leave and come back from its restart', async () => {
+      const posted: string[] = []
+      const listed = [false, true]  // as the device list polls answer: gone, then back
+      server.use(
+        http.post('/api/v1/devices/:deviceId/nn/upload', async ({ request }) => {
+          posted.push(request.headers.get('Content-Type') ?? '')
+          return HttpResponse.json(null)
+        }),
+        http.get('/api/v1/devices/:deviceId', () =>
+          (listed.shift() ?? true) ? HttpResponse.json(mockDevice.info) : new HttpResponse(null, { status: 404 })),
+      )
+      const restarting = vi.fn()
+      await apiClient.loadWeights(mockDevice.device_id, new Blob(['nn']), restarting)
+      expect(posted).toEqual(['application/octet-stream'])
+      expect(restarting).toHaveBeenCalledTimes(1)
+      expect(listed).toEqual([])
+    })
+
+    it('fails with the SDK message when the camera refuses the package', async () => {
+      server.use(http.post('/api/v1/devices/:deviceId/nn/upload', () =>
+        HttpResponse.json({ detail: 'NN upload failed: the model file is not valid for this camera (-5)' }, { status: 400 })))
+      await expect(apiClient.loadWeights(mockDevice.device_id, new Blob(['nn']))).rejects.toMatchObject(
+        { response: { data: { detail: expect.stringContaining('not valid for this camera') } } })
+    })
+  })
+
   describe('getExtrinsics', () => {
     it('asks for one pair of streams, by query', async () => {
       let query = ''

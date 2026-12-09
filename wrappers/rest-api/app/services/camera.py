@@ -73,6 +73,25 @@ class Camera:
                 self._events.emit("firmware_progress", {"device_id": self.id, "progress": progress})
         self.dev.as_update_device().update(image, on_progress)
 
+    def is_nn_loader(self) -> bool:
+        """Whether it is a camera that takes NN weights at all (product and connection)"""
+        return self.dev.is_nn_loader()
+
+    def nn_upload_supported(self) -> Tuple[bool, str]:
+        """Whether an NN loader takes weights now, else the SDK's reason (firmware, locked)"""
+        return self.dev.as_nn_loader().is_upload_supported()
+
+    def nn_upload(self, package: bytearray) -> None:
+        """Load weights into the camera's object detector (slot 0, flash, made active), as the SDK's defaults.
+        The SDK then resets the camera; devices_changed reports it leaving and coming back"""
+        last = [-1]  # one nn_progress event per percent: the SDK ticks far more often
+
+        def on_progress(progress: float) -> None:
+            if int(progress * 100) != last[0]:
+                last[0] = int(progress * 100)
+                self._events.emit("nn_progress", {"device_id": self.id, "progress": progress})
+        self.dev.as_nn_loader().nn_upload(package, callback=on_progress)
+
     def hardware_reset(self) -> None:
         """The devices-changed callback reports it leaving and coming back, as in the legacy viewer"""
         self.dev.hardware_reset()

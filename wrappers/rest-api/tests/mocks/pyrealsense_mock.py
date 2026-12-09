@@ -141,6 +141,9 @@ class device:
     def is_update_device(self):
         return False
 
+    def is_nn_loader(self):
+        return False
+
     def is_debug_protocol(self):
         """Return True if this device exposes the RS2_EXTENSION_DEBUG extension."""
         return isinstance(self, debug_protocol)

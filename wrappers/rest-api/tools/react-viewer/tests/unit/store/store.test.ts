@@ -197,6 +197,17 @@ describe('AppStore', () => {
     })
   })
 
+  describe('NN weights', () => {
+    it('records whether an opened camera takes NN weights, as the server answers', async () => {
+      server.use(http.get('/api/v1/devices/:deviceId/nn/upload_supported', () =>
+        HttpResponse.json({ available: true, supported: false, reason: 'the camera is locked' })))
+      await useAppStore.getState().toggleDeviceActive(mockDevice)
+      await vi.waitFor(() => expect(useAppStore.getState().deviceStates[mockDevice.device_id]?.nnWeights).toBe(true))
+      // Let the rest of the activation land here, not in the next test
+      await vi.waitFor(() => expect(useAppStore.getState().deviceStates[mockDevice.device_id]?.controls).not.toEqual({}))
+    })
+  })
+
   describe('Device States', () => {
     it('stores device state by device_id', () => {
       const device = createMockDevice()

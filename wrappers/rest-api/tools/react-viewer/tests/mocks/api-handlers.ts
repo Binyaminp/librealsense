@@ -38,6 +38,10 @@ export const handlers = [
 
   http.get(`${API_BASE}/devices/:deviceId/is_metadata_enabled`, () => HttpResponse.json(true)),
 
+  // A camera without NN upload, as most are
+  http.get(`${API_BASE}/devices/:deviceId/nn/upload_supported`, () =>
+    HttpResponse.json({ available: false, supported: false, reason: 'This camera does not take NN weights' })),
+
   // Reset device
   http.post(`${API_BASE}/devices/:deviceId/hardware_reset`, () => {
     return HttpResponse.json(true)

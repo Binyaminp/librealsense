@@ -9,8 +9,9 @@ import {
   applyFormat, applyFps, applyResolution, applyToggle, withStream,
   formatOptions, fpsOptions, resolutionOptions, sharedFps, type Selection,
 } from '../utils/streamSelection'
-import { RefreshCcw, Search, X } from 'lucide-react'
+import { RefreshCcw, Search, Upload, X } from 'lucide-react'
 import { FirmwareProgressModal } from './FirmwareProgressModal'
+import { LoadWeightsModal } from './LoadWeightsModal'
 import { ToastContainer, type ToastType, type ToastAction } from './Toast'
 import { searchGroup } from '../utils/optionSearch'
 import { Collapsible, ToggleSwitch } from './Collapsible'
@@ -143,6 +144,8 @@ startSensorStreaming,
   const [firmwareProgressDevice, setFirmwareProgressDevice] = useState<DeviceInfo | null>(null)
   const [firmwareProgressState, setFirmwareProgressState] = useState<FirmwareState | null>(null)
   const [firmwareFileName, setFirmwareFileName] = useState<string | null>(null)
+  // A snapshot too: the camera leaves the device list while it restarts with the new weights
+  const [loadWeightsDevice, setLoadWeightsDevice] = useState<DeviceInfo | null>(null)
 
   // Counter, not just Date.now(): several cameras can raise a firmware proposal in the
   // same tick, and duplicate keys would make React drop all but one toast.
@@ -319,6 +322,7 @@ onStartSensorStreaming={(sensorIndex) => startSensorStreaming(device.device_id, 
                 onStopSensorStreaming={(sensorIndex) => stopSensorStreaming(device.device_id, sensorIndex)}
                 onCheckFirmwareUpdates={() => handleCheckFirmwareUpdates(device.device_id)}
                 onUpdateFirmwareFromFile={(file) => handleUpdateFirmwareFromFile(device, file)}
+                onLoadWeights={() => setLoadWeightsDevice(device)}
                 onToggleAdvancedMode={(enable) => toggleAdvancedMode(device.device_id, enable)}
                 onShowToast={addToast}
               />
@@ -338,6 +342,14 @@ onStartSensorStreaming={(sensorIndex) => startSensorStreaming(device.device_id, 
         />
       )}
 
+      {loadWeightsDevice && (
+        <LoadWeightsModal
+          device={loadWeightsDevice}
+          streaming={!!deviceStates[loadWeightsDevice.device_id] && isStreaming(deviceStates[loadWeightsDevice.device_id])}
+          onClose={() => setLoadWeightsDevice(null)}
+        />
+      )}
+
       {/* Toast Notifications */}
       <ToastContainer toasts={toasts} onClose={removeToast} />
     </div>
@@ -354,6 +366,7 @@ interface DeviceCardProps {
   onStopSensorStreaming: (sensorIndex: number) => void
   onCheckFirmwareUpdates: () => void
   onUpdateFirmwareFromFile: (file: File) => void
+  onLoadWeights: () => void
   onToggleAdvancedMode: (enable: boolean) => void
   onShowToast: (type: ToastType, message: string) => void
 }
@@ -368,6 +381,7 @@ function DeviceCard({
   onStopSensorStreaming,
   onCheckFirmwareUpdates,
   onUpdateFirmwareFromFile,
+  onLoadWeights,
   onToggleAdvancedMode,
   onShowToast,
 }: DeviceCardProps) {
@@ -522,6 +536,24 @@ const sensorStreamingStatus = deviceState?.sensorStreamingStatus || {}
                       </svg>
                       Update FW from File
                     </button>
+                    {deviceState?.nnWeights && (
+                      <button
+                        onClick={() => {
+                          setShowMenu(false)
+                          onLoadWeights()
+                        }}
+                        disabled={streaming}
+                        title={streaming ? 'Disabled while streaming' : 'Load your trained weights into the camera\'s object detector'}
+                        className={`w-full px-4 py-2 text-left text-sm flex items-center gap-2 ${
+                          streaming
+                            ? 'text-rs-dim cursor-not-allowed'
+                            : 'text-rs-text hover:bg-rs-border/60'
+                        }`}
+                      >
+                        <Upload className="w-4 h-4" />
+                        Load Weights…
+                      </button>
+                    )}
                     <div className="border-t border-rs-border my-1" />
                     <button
                       onClick={() => {

@@ -57,6 +57,13 @@ export interface FirmwareState {
   last_error?: string | null
 }
 
+/** Whether a camera takes NN weights: at all (product and connection), now (firmware, not locked), and why not */
+export interface NnUploadSupport {
+  available: boolean
+  supported: boolean
+  reason: string
+}
+
 export interface SensorInfo {
   sensor_index: number
   name: string
@@ -158,6 +165,7 @@ export type ViewMode = '2d' | '3d'
 export interface DeviceState {
   device: DeviceInfo
   firmware?: FirmwareState
+  nnWeights?: boolean // whether the camera takes NN weights at all, as the server answers once it is opened
   // Every control the device shows, keyed by the endpoint that writes it.
   controls: Record<string, ControlGroup>
   /**
