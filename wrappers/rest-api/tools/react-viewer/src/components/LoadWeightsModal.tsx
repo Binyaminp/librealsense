@@ -55,13 +55,21 @@ export function LoadWeightsModal({ device, streaming, onClose }: LoadWeightsModa
   }
 
   const busy = stage === 'loading' || stage === 'restarting'
-  const progress = Math.round(100 * (stage === 'done' ? 1 : stage === 'restarting' ? UPLOADED : sdkProgress * UPLOADED))
-  const status = stage === 'restarting' ? 'Waiting for the camera to restart…'
-    : sdkProgress >= SDK_WRITING ? 'Writing the weights to the camera…' : 'Sending the package to the camera…'
-  const warning = support && !support.supported ? support.reason : streaming ? 'Stop streaming to load weights' : ''
-  const canLoad = !!file && !!support?.supported && !streaming
-  const title = stage === 'failed' ? 'Loading Failed' : stage === 'done' ? 'Weights Loaded'
+  const done = stage === 'done'
+  const progress = Math.round(100 * (done ? 1 : stage === 'restarting' ? UPLOADED : busy ? sdkProgress * UPLOADED : 0))
+  // Once loaded, the camera restarted as a new device: loading again goes through its menu
+  const canLoad = !!file && !!support?.supported && !streaming && !busy && !done
+  const title = stage === 'failed' ? 'Loading Failed' : done ? 'Weights Loaded'
     : busy ? 'Loading Weights' : 'Load Your Weights'
+  // One line of what is happening, in its color
+  const [statusColor, status] =
+    stage === 'failed' ? ['text-red-300', `⚠ ${error}`]
+    : done ? ['text-green-400', '✓ The camera restarted with your weights']
+    : stage === 'restarting' ? ['text-gray-200', 'Waiting for the camera to restart…']
+    : busy ? ['text-gray-200', sdkProgress >= SDK_WRITING ? 'Writing the weights to the camera…' : 'Sending the package to the camera…']
+    : support && !support.supported ? ['text-amber-300', support.reason]
+    : streaming ? ['text-amber-300', 'Stop streaming to load weights']
+    : ['text-gray-500', file ? 'Ready to load.' : 'Browse for a package, then Load.']
 
   return (
     <>
@@ -74,90 +82,64 @@ export function LoadWeightsModal({ device, streaming, onClose }: LoadWeightsModa
             <span className="px-2 py-0.5 rounded-full bg-gray-700 text-xs text-gray-200">Object Detection</span>
           </div>
 
-          {(stage === 'setup' || stage === 'failed') && (
-            <>
-              {/* A failure leaves the dialog open on another package to try */}
-              {stage === 'failed' && (
-                <div className="p-3 mb-4 bg-red-900/50 border border-red-700 rounded text-sm text-red-200">{error}</div>
-              )}
-              <p className="text-sm text-gray-300 mb-2">
-                Put the package you converted with RealSense Perception (.hkrp) on the camera. The camera's object
-                detector then runs with your weights and reports each object it finds, with its distance.
-              </p>
-              <p className="text-xs text-gray-500 mb-4">
-                The camera restarts once the weights are loaded. Keep it connected while it loads.
-              </p>
+          {/* One view from picking the package to the result: only the title, status, bar and buttons change */}
+          <p className="text-sm text-gray-300 mb-2">
+            Put the package you converted with RealSense Perception (.hkrp) on the camera. The camera's object
+            detector then runs with your weights and reports each object it finds, with its distance.
+          </p>
+          <p className="text-xs text-gray-500 mb-4">
+            The camera restarts once the weights are loaded. Keep it connected while it loads.
+          </p>
 
-              <div className="text-xs text-gray-500 mb-1">Package (.hkrp)</div>
-              <div className="flex gap-2 mb-3">
-                <div className="flex-1 min-w-0 px-3 py-2 bg-gray-800 rounded text-sm text-gray-300 truncate"
-                  title={file?.name}>
-                  {file?.name ?? 'No file selected'}
-                </div>
-                <button onClick={() => picker.current?.click()}
-                  className="px-3 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded text-sm">
-                  Browse…
-                </button>
-                <input ref={picker} type="file" accept=".hkrp" className="hidden" data-testid="load-weights-file"
-                  onChange={(e) => { setFile(e.target.files?.[0] ?? null); e.target.value = '' }} />
+          <div className="text-xs text-gray-500 mb-1">Package (.hkrp)</div>
+          <div className="flex gap-2 mb-3">
+            <div className="flex-1 min-w-0 px-3 py-2 bg-gray-800 rounded text-sm text-gray-300 truncate"
+              title={file?.name}>
+              {file?.name ?? 'No file selected'}
+            </div>
+            <button onClick={() => picker.current?.click()} disabled={busy || done}
+              className={`px-3 py-2 rounded text-sm ${busy || done
+                ? 'bg-gray-800 text-gray-500 cursor-not-allowed' : 'bg-gray-700 hover:bg-gray-600 text-white'}`}>
+              Browse…
+            </button>
+            <input ref={picker} type="file" accept=".hkrp" className="hidden" data-testid="load-weights-file"
+              onChange={(e) => { setFile(e.target.files?.[0] ?? null); e.target.value = '' }} />
+          </div>
+
+          <dl className="grid grid-cols-[5rem_1fr] gap-y-1 text-xs mb-4">
+            <dt className="text-gray-500">size</dt>
+            <dd className="text-gray-300">{file ? `${(file.size / (1024 * 1024)).toFixed(1)} MB` : '-'}</dd>
+            <dt className="text-gray-500">camera</dt>
+            <dd className="text-gray-300">{device.info.name}  S/N {device.info.serial_number ?? '?'}</dd>
+            <dt className="text-gray-500">firmware</dt>
+            <dd className="text-gray-300">{device.info.firmware_version ?? '?'}</dd>
+          </dl>
+
+          <div className="border-t border-gray-700 pt-3 mb-4">
+            {/* Room for the longest SDK error, so the dialog keeps its size */}
+            <p className={`text-sm min-h-[3.75rem] ${statusColor}`} data-testid="load-weights-status">{status}</p>
+            <div className="flex items-center gap-3 mt-2">
+              <div className="flex-1 bg-gray-700 rounded-full h-2 overflow-hidden">
+                <div className={`h-full transition-all duration-300 ${done ? 'bg-green-500' : 'bg-rs-blue'}`}
+                  style={{ width: `${progress}%` }} data-testid="load-weights-bar" />
               </div>
+              <span className="text-sm font-semibold text-white w-10 text-right">{progress}%</span>
+            </div>
+          </div>
 
-              <dl className="grid grid-cols-[5rem_1fr] gap-y-1 text-xs mb-4">
-                {file && (<><dt className="text-gray-500">size</dt>
-                  <dd className="text-gray-300">{(file.size / (1024 * 1024)).toFixed(1)} MB</dd></>)}
-                <dt className="text-gray-500">camera</dt>
-                <dd className="text-gray-300">{device.info.name}  S/N {device.info.serial_number ?? '?'}</dd>
-                <dt className="text-gray-500">firmware</dt>
-                <dd className="text-gray-300">{device.info.firmware_version ?? '?'}</dd>
-              </dl>
-
-              {warning && <p className="text-sm text-amber-300 mb-4">{warning}</p>}
-
-              <div className="flex gap-3">
-                <button onClick={onClose}
-                  className="flex-1 px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded font-medium">
-                  {stage === 'failed' ? 'Close' : 'Cancel'}
-                </button>
-                <button onClick={load} disabled={!canLoad}
-                  title={!file ? 'Browse for a package first' : undefined}
-                  className={`flex-1 px-4 py-2 rounded font-medium ${canLoad
-                    ? 'bg-rs-blue hover:bg-blue-500 text-white' : 'bg-gray-800 text-gray-500 cursor-not-allowed'}`}>
-                  Load
-                </button>
-              </div>
-            </>
-          )}
-
-          {(busy || stage === 'done') && (
-            <>
-              <div className="mb-4 text-sm">
-                {stage === 'done' ? (
-                  <div className="p-3 bg-green-900/50 border border-green-700 rounded text-green-200">
-                    ✓ The camera restarted with your weights
-                  </div>
-                ) : (
-                  <>
-                    <div className="text-gray-300 font-semibold">{status}</div>
-                    <div className="text-gray-500 text-xs mt-1">Keep the camera connected while it loads.</div>
-                  </>
-                )}
-              </div>
-
-              <div className="mb-6">
-                <div className="flex justify-end mb-1 text-sm font-semibold text-white">{progress}%</div>
-                <div className="w-full bg-gray-700 rounded-full h-2 overflow-hidden">
-                  <div className={`h-full transition-all duration-300 ${stage === 'done' ? 'bg-green-500' : 'bg-rs-blue'}`}
-                    style={{ width: `${progress}%` }} data-testid="load-weights-bar" />
-                </div>
-              </div>
-
-              <button onClick={onClose} disabled={busy} title={busy ? 'Wait for the weights to load' : undefined}
-                className={`w-full px-4 py-2 rounded font-medium ${busy
-                  ? 'bg-gray-800 text-gray-500 cursor-not-allowed' : 'bg-gray-700 hover:bg-gray-600 text-white'}`}>
-                Close
-              </button>
-            </>
-          )}
+          <div className="flex gap-3">
+            <button onClick={onClose} disabled={busy} title={busy ? 'Wait for the weights to load' : undefined}
+              className={`flex-1 px-4 py-2 rounded font-medium ${busy
+                ? 'bg-gray-800 text-gray-500 cursor-not-allowed' : 'bg-gray-700 hover:bg-gray-600 text-white'}`}>
+              Close
+            </button>
+            <button onClick={load} disabled={!canLoad}
+              title={!file ? 'Browse for a package first' : undefined}
+              className={`flex-1 px-4 py-2 rounded font-medium ${canLoad
+                ? 'bg-rs-blue hover:bg-blue-500 text-white' : 'bg-gray-800 text-gray-500 cursor-not-allowed'}`}>
+              Load
+            </button>
+          </div>
         </div>
       </div>
     </>
