@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { fireEvent, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { render, createMockDevice, createMockDeviceState, createMockSensor, createMockOption } from '../../utils/test-utils'
@@ -342,6 +342,9 @@ describe('DevicePanel', () => {
   })
 
   describe('Load Weights', () => {
+    // The setup restores spies only after the whole file: each test here counts its own loads
+    afterEach(() => { vi.restoreAllMocks() })
+
     const openMenu = async () =>
       userEvent.click(await screen.findByTitle('Device actions'))
 
@@ -393,11 +396,12 @@ describe('DevicePanel', () => {
       await userEvent.click(screen.getByRole('button', { name: 'Load' }))
       expect(loadWeights).toHaveBeenCalledWith(device.device_id, expect.any(File), expect.any(Function))
       expect(await screen.findByText('✓ The camera restarted with your weights')).toBeInTheDocument()
+      expect(screen.getByTestId('load-weights-bar')).toHaveClass('bg-green-500')
       expect(screen.getByRole('button', { name: 'Close' })).toBeEnabled()
     })
 
-    it('shows why the camera refused the package', async () => {
-      vi.spyOn(apiClient, 'loadWeights').mockRejectedValue(
+    it('shows why the camera refused the package, and loads another one from there', async () => {
+      const loadWeights = vi.spyOn(apiClient, 'loadWeights').mockRejectedValueOnce(
         { response: { data: { detail: 'NN upload failed: the model file is not valid for this camera (-5)' } } })
       nnCamera()
       await pickPackage()
@@ -405,6 +409,13 @@ describe('DevicePanel', () => {
       await userEvent.click(screen.getByRole('button', { name: 'Load' }))
       expect(await screen.findByText('Loading Failed')).toBeInTheDocument()
       expect(screen.getByText(/not valid for this camera/)).toBeInTheDocument()
+
+      loadWeights.mockResolvedValueOnce()
+      await userEvent.upload(screen.getByTestId('load-weights-file'), new File(['nn'], 'other.hkrp'))
+      expect(screen.getByText('other.hkrp')).toBeInTheDocument()
+      await userEvent.click(screen.getByRole('button', { name: 'Load' }))
+      expect(await screen.findByText('✓ The camera restarted with your weights')).toBeInTheDocument()
+      expect(loadWeights).toHaveBeenCalledTimes(2)
     })
 
     it('cannot load without a package, or when the camera says why not', async () => {

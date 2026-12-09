@@ -74,8 +74,12 @@ export function LoadWeightsModal({ device, streaming, onClose }: LoadWeightsModa
             <span className="px-2 py-0.5 rounded-full bg-gray-700 text-xs text-gray-200">Object Detection</span>
           </div>
 
-          {stage === 'setup' && (
+          {(stage === 'setup' || stage === 'failed') && (
             <>
+              {/* A failure leaves the dialog open on another package to try */}
+              {stage === 'failed' && (
+                <div className="p-3 mb-4 bg-red-900/50 border border-red-700 rounded text-sm text-red-200">{error}</div>
+              )}
               <p className="text-sm text-gray-300 mb-2">
                 Put the package you converted with RealSense Perception (.hkrp) on the camera. The camera's object
                 detector then runs with your weights and reports each object it finds, with its distance.
@@ -112,7 +116,7 @@ export function LoadWeightsModal({ device, streaming, onClose }: LoadWeightsModa
               <div className="flex gap-3">
                 <button onClick={onClose}
                   className="flex-1 px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded font-medium">
-                  Cancel
+                  {stage === 'failed' ? 'Close' : 'Cancel'}
                 </button>
                 <button onClick={load} disabled={!canLoad}
                   title={!file ? 'Browse for a package first' : undefined}
@@ -124,12 +128,10 @@ export function LoadWeightsModal({ device, streaming, onClose }: LoadWeightsModa
             </>
           )}
 
-          {stage !== 'setup' && (
+          {(busy || stage === 'done') && (
             <>
               <div className="mb-4 text-sm">
-                {stage === 'failed' ? (
-                  <div className="p-3 bg-red-900/50 border border-red-700 rounded text-red-200">{error}</div>
-                ) : stage === 'done' ? (
+                {stage === 'done' ? (
                   <div className="p-3 bg-green-900/50 border border-green-700 rounded text-green-200">
                     ✓ The camera restarted with your weights
                   </div>
@@ -141,15 +143,13 @@ export function LoadWeightsModal({ device, streaming, onClose }: LoadWeightsModa
                 )}
               </div>
 
-              {stage !== 'failed' && (
-                <div className="mb-6">
-                  <div className="flex justify-end mb-1 text-sm font-semibold text-white">{progress}%</div>
-                  <div className="w-full bg-gray-700 rounded-full h-2 overflow-hidden">
-                    <div className={`h-full transition-all duration-300 ${stage === 'done' ? 'bg-green-500' : 'bg-rs-blue'}`}
-                      style={{ width: `${progress}%` }} />
-                  </div>
+              <div className="mb-6">
+                <div className="flex justify-end mb-1 text-sm font-semibold text-white">{progress}%</div>
+                <div className="w-full bg-gray-700 rounded-full h-2 overflow-hidden">
+                  <div className={`h-full transition-all duration-300 ${stage === 'done' ? 'bg-green-500' : 'bg-rs-blue'}`}
+                    style={{ width: `${progress}%` }} data-testid="load-weights-bar" />
                 </div>
-              )}
+              </div>
 
               <button onClick={onClose} disabled={busy} title={busy ? 'Wait for the weights to load' : undefined}
                 className={`w-full px-4 py-2 rounded font-medium ${busy
