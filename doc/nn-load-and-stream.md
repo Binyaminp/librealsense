@@ -79,7 +79,7 @@ Load them in the RealSense Viewer, with `rs-nn-load`, or from your own code. Eac
 <img src="img/nn-models/viewer-load-button.png" align="right" width="240" alt="Viewer panel: Perception expanded, with the Load Weights button under its streams"/>
 
 1. Run `realsense-viewer`, and stop the camera's streams: **Load Weights...** is greyed out while the camera streams.
-2. Expand **Perception** and click **Load Weights...**. It shows only on a camera that accepts weights.
+2. Expand **Perception** and click **Load Weights...** under its streams; it shows only on a camera that accepts weights.
 3. Click **Browse...**, choose your package (`my-detector.hkrp`), check the camera and firmware it shows, and click **Load**.
 4. Keep the camera connected. The Viewer shows the progress while it sends the package, writes the weights and waits for the camera to restart, and then says **The camera restarted with your weights**.
 
