@@ -72,6 +72,29 @@ For the first-time setup (Linux udev rules and kernel, Windows drivers), see [Li
 
 ## Load the weights
 
+Load them in the RealSense Viewer, with `rs-nn-load`, or from your own code. Each writes them to the camera's flash, so they stay after a power-off.
+
+### In the RealSense Viewer
+
+<img src="img/nn-models/viewer-load-button.png" align="right" width="240" alt="Viewer panel: Perception expanded, with the Load Weights button under its streams"/>
+
+1. Run `realsense-viewer`, and stop the camera's streams: **Load Weights...** is greyed out while the camera streams.
+2. Expand **Perception** and click **Load Weights...**. It shows only on a camera that accepts weights.
+3. Click **Browse...**, choose your package (`my-detector.hkrp`), check the camera and firmware it shows, and click **Load**.
+4. Keep the camera connected. The Viewer shows the progress while it sends the package, writes the weights and waits for the camera to restart, and then says **The camera restarted with your weights**.
+
+<br clear="all"/>
+
+<p align="center">
+  <img src="img/nn-models/viewer-load-dialog.png" width="48%" alt="The Load Your Weights dialog: the package to choose, the camera and its firmware, and Load"/>
+  &nbsp;
+  <img src="img/nn-models/viewer-load-progress.png" width="48%" alt="Loading Weights: Sending the package to the camera, 53%"/>
+</p>
+
+If the camera refuses the package, the progress popup shows why, with the SDK's error.
+
+### With rs-nn-load
+
 Stop any app that streams Object Detection, then:
 
 ```sh
@@ -83,7 +106,7 @@ rs-nn-load -f my-detector.hkrp     # upload; add -s <serial> if more than one is
   <img src="img/nn-models/terminal.svg" alt="rs-nn-load lists a D585, uploads my-detector.hkrp and the camera reconnects with the new weights" width="85%"/>
 </p>
 
-The camera installs the model, resets and comes back with it. When `rs-nn-load` prints `reconnected with the new NN model`, it's done. The model is written to the camera's flash, so it stays after a power-off.
+The camera installs the weights, resets and comes back with them. When `rs-nn-load` prints `reconnected with the new NN model`, it's done.
 
 > [!WARNING]
 > Don't disconnect the camera during the upload. If the upload doesn't complete, wait a minute before reconnecting the camera, as it may still be writing the weights, then upload again.
@@ -248,6 +271,8 @@ The full program is the [object-detection example](../examples/object-detection/
 | `No NN loader device was found` | Check the USB cable and that `rs-nn-load -l` lists the camera |
 | Upload stopped halfway | Wait a minute, reconnect the camera and upload again |
 | Python: `AttributeError: ... has no attribute 'is_nn_loader'` (or `object_detection`) | Python found an older `pyrealsense2`; set `PYTHONPATH` as in [Set up the SDK](#set-up-the-sdk) |
+| Viewer: **Load Weights...** is greyed out | Stop the camera's streams, then click it |
+| Viewer: no **Load Weights...** under **Perception** | The camera can't load weights: use a D555, D585 or D585F over USB, with firmware 7.61 or later |
 | Viewer: `Object detection needs a Color stream running` | Turn **RGB Camera** on first, then **Perception** |
 | Object Detection won't start on a D585 with two color sensors | Turn off dual RGB rectification, the setting that aligns the two color images ([stream rules](./perception.md#stream-rules)) |
 

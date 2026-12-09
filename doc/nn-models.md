@@ -78,7 +78,7 @@ On [RealSense Perception][convert], upload your ONNX model (up to 512 MB) and a 
 
 ## Step 4 - Load it and run it
 
-Load the package with `rs-nn-load` from this SDK, then stream the detections in the RealSense Viewer or your own code:
+Load the package in the RealSense Viewer (**Perception** > **Load Weights...**) or with `rs-nn-load` from this SDK, then stream the detections in the Viewer or your own code:
 
 ```sh
 rs-nn-load -f my-detector.hkrp
