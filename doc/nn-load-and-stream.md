@@ -80,18 +80,18 @@ Load them in the RealSense Viewer, with `rs-nn-load`, or from your own code. Eac
 
 1. Run `realsense-viewer`, and stop the camera's streams: **Load Weights...** is greyed out while the camera streams.
 2. Expand **Perception** and click **Load Weights...** under its streams; it shows only on a camera that accepts weights.
-3. Click **Browse...**, choose your package (`my-detector.hkrp`), check the camera and firmware it shows, and click **Load**.
-4. Keep the camera connected. The Viewer shows the progress while it sends the package, writes the weights and waits for the camera to restart, and then says **The camera restarted with your weights**.
+3. Click **Browse...** and choose your package (`my-detector.hkrp`). Check its size, the camera and the firmware the dialog shows, and click **Load**.
+4. Keep the camera connected. The dialog shows the progress while it sends the package, writes the weights and waits for the camera to restart, then says **The camera restarted with your weights**. Click **Close**.
 
 <br clear="all"/>
 
 <p align="center">
-  <img src="img/nn-models/viewer-load-dialog.png" width="48%" alt="The Load Your Weights dialog: the package to choose, the camera and its firmware, and Load"/>
-  &nbsp;
-  <img src="img/nn-models/viewer-load-progress.png" width="48%" alt="Loading Weights: Sending the package to the camera, 53%"/>
+  <img src="img/nn-models/viewer-load-dialog.png" width="32%" alt="Load Your Weights: the package picked, with its size, the camera and its firmware; Ready to load"/>
+  <img src="img/nn-models/viewer-load-progress.png" width="32%" alt="Loading Weights: Sending the package to the camera, 71%"/>
+  <img src="img/nn-models/viewer-load-done.png" width="32%" alt="Weights Loaded: The camera restarted with your weights, 100%"/>
 </p>
 
-If the camera refuses the package, the progress popup shows why, with the SDK's error.
+If the camera refuses the package, the dialog shows why, with the SDK's error.
 
 ### With rs-nn-load
 
