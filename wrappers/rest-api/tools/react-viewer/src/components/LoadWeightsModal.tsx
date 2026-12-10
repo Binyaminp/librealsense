@@ -103,12 +103,19 @@ export function LoadWeightsModal({ device, streaming, onClose }: LoadWeightsModa
               Browse…
             </button>
             <input ref={picker} type="file" accept=".hkrp" className="hidden" data-testid="load-weights-file"
-              onChange={(e) => { setFile(e.target.files?.[0] ?? null); e.target.value = '' }} />
+              onChange={(e) => {
+                const picked = e.target.files?.[0]
+                e.target.value = ''
+                if (!picked) return
+                setFile(picked)
+                if (stage === 'failed') setStage('setup')  // the failure was about the previous package
+              }} />
           </div>
 
           <dl className="grid grid-cols-[5rem_1fr] gap-y-1 text-xs mb-4">
             <dt className="text-gray-500">size</dt>
-            <dd className="text-gray-300">{file ? `${(file.size / (1024 * 1024)).toFixed(1)} MB` : '-'}</dd>
+            <dd className="text-gray-300">{!file ? '-' : file.size < 100 * 1024 ? `${(file.size / 1024).toFixed(1)} KB`
+              : `${(file.size / (1024 * 1024)).toFixed(1)} MB`}</dd>
             <dt className="text-gray-500">camera</dt>
             <dd className="text-gray-300">{device.info.name}  S/N {device.info.serial_number ?? '?'}</dd>
             <dt className="text-gray-500">firmware</dt>

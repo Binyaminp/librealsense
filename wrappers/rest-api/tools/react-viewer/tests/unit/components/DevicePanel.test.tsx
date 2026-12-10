@@ -413,6 +413,10 @@ describe('DevicePanel', () => {
       loadWeights.mockResolvedValueOnce()
       await userEvent.upload(screen.getByTestId('load-weights-file'), new File(['nn'], 'other.hkrp'))
       expect(screen.getByText('other.hkrp')).toBeInTheDocument()
+      // Starts over: the failure was about the previous package
+      expect(screen.getByText('Load Your Weights')).toBeInTheDocument()
+      expect(screen.getByTestId('load-weights-status')).toHaveTextContent('Ready to load.')
+      expect(screen.getByText('0.0 KB')).toBeInTheDocument()
       await userEvent.click(screen.getByRole('button', { name: 'Load' }))
       expect(await screen.findByText('✓ The camera restarted with your weights')).toBeInTheDocument()
       expect(loadWeights).toHaveBeenCalledTimes(2)
