@@ -551,7 +551,7 @@ const sensorStreamingStatus = deviceState?.sensorStreamingStatus || {}
                         }`}
                       >
                         <Upload className="w-4 h-4" />
-                        Load Weights…
+                        Load NN Weights
                       </button>
                     )}
                     <div className="border-t border-rs-border my-1" />

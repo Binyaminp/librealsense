@@ -365,7 +365,7 @@ describe('DevicePanel', () => {
     // Opens the dialog and picks a package in it; Load is enabled once the camera says it takes weights
     const pickPackage = async () => {
       await openMenu()
-      await userEvent.click(await screen.findByRole('button', { name: 'Load Weights…' }))
+      await userEvent.click(await screen.findByRole('button', { name: 'Load NN Weights' }))
       await userEvent.upload(screen.getByTestId('load-weights-file'), new File(['nn'], 'detector.hkrp'))
     }
     const loadEnabled = () => waitFor(() => expect(screen.getByRole('button', { name: 'Load' })).toBeEnabled())
@@ -377,13 +377,13 @@ describe('DevicePanel', () => {
         initialStoreState: { devices: [device], deviceStates: { [device.device_id]: ds } },
       })
       await openMenu()
-      expect(screen.queryByRole('button', { name: 'Load Weights…' })).not.toBeInTheDocument()
+      expect(screen.queryByRole('button', { name: 'Load NN Weights' })).not.toBeInTheDocument()
     })
 
     it('is disabled while streaming', async () => {
       nnCamera(true)
       await openMenu()
-      expect(await screen.findByRole('button', { name: 'Load Weights…' })).toBeDisabled()
+      expect(await screen.findByRole('button', { name: 'Load NN Weights' })).toBeDisabled()
     })
 
     it('loads the picked package and follows the camera back', async () => {
