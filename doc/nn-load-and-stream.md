@@ -183,7 +183,7 @@ The class is a number: the index of the object class you trained the detector on
 
 ### In the RealSense Viewer
 
-<img src="img/nn-models/viewer-controls.png" align="right" width="300" alt="Viewer panel: RGB Camera on; Perception on with Object Detection ticked"/>
+<img src="img/nn-models/viewer-controls.png" align="right" width="300" alt="Viewer panel: RGB Camera on, and Perception on with Object Detection toggled on"/>
 
 1. Run `realsense-viewer`.
 2. Turn **RGB Camera** on. This starts the **Color** stream.
