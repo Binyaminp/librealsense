@@ -76,10 +76,10 @@ Load them in the RealSense Viewer, with `rs-nn-load`, or from your own code. Eac
 
 ### In the RealSense Viewer
 
-<img src="img/nn-models/viewer-load-button.png" align="right" width="240" alt="Viewer panel: Perception expanded, with the Load Weights button under its streams"/>
+<img src="img/nn-models/viewer-load-button.png" align="right" width="240" alt="Viewer panel: Perception expanded, with the Load NN Weights button at the top of its section"/>
 
-1. Run `realsense-viewer`, and stop the camera's streams: **Load Weights...** is greyed out while the camera streams.
-2. Expand **Perception** and click **Load Weights...** under its streams; it shows only on a camera that accepts weights.
+1. Run `realsense-viewer`, and stop the camera's streams: **Load NN Weights** is greyed out while the camera streams.
+2. Expand **Perception** and click **Load NN Weights**, at the top of its section; it shows only on a camera that accepts weights.
 3. Click **Browse...** and choose your package (`my-detector.hkrp`). Check its size, the camera and the firmware the dialog shows, and click **Load**.
 4. Keep the camera connected. The dialog shows the progress while it sends the package, writes the weights and waits for the camera to restart, then says **The camera restarted with your weights**. Click **Close**.
 
@@ -187,7 +187,7 @@ The class is a number: the index of the object class you trained the detector on
 
 1. Run `realsense-viewer`.
 2. Turn **RGB Camera** on. This starts the **Color** stream.
-3. Expand **Perception**, the camera's sensor for perception streams (not the RealSense Perception website). Tick **Object Detection** and untick **Point Cloud**, which is ticked by default.
+3. Expand **Perception**, the camera's sensor for perception streams (not the RealSense Perception website), and turn **Object Detection** on with the toggle on its row.
 4. Turn **Perception** on.
 
 The Viewer draws the detections on the Color view. Object Detection doesn't get a view of its own.
@@ -271,8 +271,8 @@ The full program is the [object-detection example](../examples/object-detection/
 | `No NN loader device was found` | Check the USB cable and that `rs-nn-load -l` lists the camera |
 | Upload stopped halfway | Wait a minute, reconnect the camera and upload again |
 | Python: `AttributeError: ... has no attribute 'is_nn_loader'` (or `object_detection`) | Python found an older `pyrealsense2`; set `PYTHONPATH` as in [Set up the SDK](#set-up-the-sdk) |
-| Viewer: **Load Weights...** is greyed out | Stop the camera's streams, then click it |
-| Viewer: no **Load Weights...** under **Perception** | The camera can't load weights: use a D555, D585 or D585F over USB, with firmware 7.61 or later |
+| Viewer: **Load NN Weights** is greyed out | Stop the camera's streams, then click it |
+| Viewer: no **Load NN Weights** under **Perception** | The camera can't load weights: use a D555, D585 or D585F over USB, with firmware 7.61 or later |
 | Viewer: `Object detection needs a Color stream running` | Turn **RGB Camera** on first, then **Perception** |
 | Object Detection won't start on a D585 with two color sensors | Turn off dual RGB rectification, the setting that aligns the two color images ([stream rules](./perception.md#stream-rules)) |
 
