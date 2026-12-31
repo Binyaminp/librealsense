@@ -24,7 +24,7 @@ Users who wish to create a python package (wheel) can create it from this folder
 
 ```python -m build . ```
 
-Windows users can install the RealSense SDK 2.0 from the release tab to get pre-compiled binaries of the wrapper, for both x86 and x64 architectures. (Python versions 3.10, 3.11, 3.12, 3.13 and 3.14 are supported).
+Windows users can install the RealSense SDK 2.0 from the release tab to get pre-compiled binaries of the wrapper, for both x86 and x64 architectures. (Python versions 3.10, 3.11, 3.12, 3.13, 3.14 and 3.15 are supported).
 
 > **NVIDIA Jetson users:** the `aarch64` wheels are CUDA builds, one per JetPack line, and the wheel's Python version selects the JetPack it was built for. Install with the Python version that matches your JetPack — see the table on the [PyPI project page](https://pypi.org/project/pyrealsense2/).
 
